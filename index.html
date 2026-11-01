@@ -1,41 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="crimson">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prasanth S | Software Engineer</title>
+    <title>Prasanth S | Full Stack & Mobile Engineer</title>
     <meta name="description"
-        content="Portfolio of Prasanth S - Designing scalable API-driven systems and high-performance mobile applications.">
-    <!-- Google Fonts: Inter for minimal tech UI, Fira Code for code blocks -->
+        content="Portfolio of Prasanth S - Designing scalable API-driven systems, full stack web apps, and high-performance mobile applications.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Fira Code -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
+
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Subtle Background Elements -->
-    <div class="bg-blur blur-1"></div>
-    <div class="bg-blur blur-2"></div>
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-brand">Prasanth S</div>
-        <ul class="nav-menu">
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#stack" class="nav-link">Stack</a></li>
-            <li><a href="#projects" class="nav-link">Projects</a></li>
-            <li><a href="#experience" class="nav-link">Experience</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
+    <!-- Interactive Ambient Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Ambient Floating Light Orbs -->
+    <div class="ambient-glow glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow glow-2" aria-hidden="true"></div>
+    <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar-wrapper">
+        <nav class="navbar container">
+            <a href="#hero" class="nav-brand" aria-label="Prasanth S Homepage">
+                <span class="brand-code">&lt;</span><span class="brand-name">Prasanth S</span><span class="brand-code"> /&gt;</span>
+            </a>
+
+            <!-- Desktop Navigation Menu -->
+            <ul class="nav-menu">
+                <li><a href="#about" class="nav-link"><span>01.</span> About</a></li>
+                <li><a href="#stack" class="nav-link"><span>02.</span> Stack</a></li>
+                <li><a href="#projects" class="nav-link"><span>03.</span> Projects</a></li>
+                <li><a href="#experience" class="nav-link"><span>04.</span> Experience</a></li>
+                <li><a href="#contact" class="nav-link"><span>05.</span> Contact</a></li>
+            </ul>
+
+            <!-- Header Actions: Mobile Toggle -->
+            <div class="nav-controls">
+                <!-- Mobile Menu Button -->
+                <button type="button" class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="drawer-content">
+            <ul class="drawer-nav">
+                <li><a href="#about" class="drawer-link"><span class="nav-num">01.</span> About</a></li>
+                <li><a href="#stack" class="drawer-link"><span class="nav-num">02.</span> Tech Stack</a></li>
+                <li><a href="#projects" class="drawer-link"><span class="nav-num">03.</span> Featured Projects</a></li>
+                <li><a href="#experience" class="drawer-link"><span class="nav-num">04.</span> Experience &amp; Education</a></li>
+                <li><a href="#contact" class="drawer-link"><span class="nav-num">05.</span> Contact</a></li>
+            </ul>
+            <div class="drawer-resume">
+                <a href="Prasanth_S.pdf" download class="btn btn-primary btn-full">
+                    <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- Main Content -->
     <main>
@@ -43,62 +87,161 @@
         <!-- Hero Section -->
         <section id="hero" class="container hero">
             <div class="hero-content">
-                <div class="status-badge fade-up"><span class="status-dot"></span> Available for Opportunities</div>
-                <h1 class="hero-title fade-up">Hi, I'm Prasanth S.</h1>
+                <div class="status-badge fade-up">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Available for Full-Time &amp; High-Impact Roles</span>
+                </div>
+
+                <h1 class="hero-title fade-up">
+                    Hi, I'm <span class="gradient-text glow-text">Prasanth S</span>
+                </h1>
+
                 <div class="hero-subtitle-container fade-up" style="transition-delay: 100ms;">
-                    <h2 class="hero-subtitle">I build <span id="typewriter"
-                            class="highlight hero-typewriter-text"></span><span class="cursor"></span></h2>
+                    <h2 class="hero-subtitle">
+                        I engineer <span id="typewriter" class="highlight-typewriter"></span><span class="cursor"></span>
+                    </h2>
                 </div>
 
                 <p class="hero-desc fade-up" style="transition-delay: 200ms;">
-                    A software engineer focused on designing scalable APIs and high-performance mobile architectures.
-                    Crafting clean, business-oriented digital solutions.
+                    Full Stack &amp; Mobile Engineer specializing in architecting resilient REST APIs, 
+                    scalable database backends, and sleek cross-platform interfaces with React JS, React Native &amp; Node.js.
                 </p>
 
+                <!-- Hero Actions -->
                 <div class="hero-actions fade-up" style="transition-delay: 300ms;">
-                    <a href="#projects" class="btn btn-primary">
-                        View Projects <i class="fa-solid fa-arrow-right"></i>
+                    <a href="#projects" class="btn btn-primary magnetic-btn">
+                        <span>Explore Projects</span>
+                        <i class="fa-solid fa-arrow-right-long"></i>
                     </a>
-                    <a href="Prasanth_Resume.pdf" download class="btn btn-outline">
-                        <i class="fa-solid fa-file-code"></i> Resume.pdf
+                    <a href="Prasanth_S.pdf" download class="btn btn-outline magnetic-btn">
+                        <i class="fa-solid fa-file-code"></i>
+                        <span>Resume.pdf</span>
                     </a>
                 </div>
 
+                <!-- Social Links -->
                 <div class="socials fade-up" style="transition-delay: 400ms;">
-                    <a href="mailto:prasanth82104@gmail.com" class="social-icon" aria-label="Email"><i
-                            class="fa-solid fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" class="social-icon"
-                        aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://github.com/prasanthsakthi21" target="_blank" class="social-icon" aria-label="GitHub"><i
-                            class="fa-brands fa-github"></i></a>
+                    <a href="#contact" class="social-icon email-icon" aria-label="Contact via Email">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span class="tooltip">Contact &amp; Email</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="social-icon linkedin-icon" aria-label="LinkedIn Profile">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                        <span class="tooltip">LinkedIn Profile</span>
+                    </a>
+                    <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="social-icon github-icon" aria-label="GitHub Profile">
+                        <i class="fa-brands fa-github"></i>
+                        <span class="tooltip">GitHub</span>
+                    </a>
+                    <a href="tel:+916374097116" class="social-icon phone-icon" aria-label="Direct Call">
+                        <i class="fa-solid fa-phone"></i>
+                        <span class="tooltip">Call Direct</span>
+                    </a>
+                </div>
+
+                <!-- Hero Stats Counter Bar -->
+                <div class="hero-stats fade-up" style="transition-delay: 450ms;">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="3">0</span><span class="stat-symbol">+</span>
+                        <span class="stat-label">Core Production Apps</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="2">0</span><span class="stat-symbol">+</span>
+                        <span class="stat-label">Industry Internships</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="100">0</span><span class="stat-symbol">%</span>
+                        <span class="stat-label">Commitment to Scale</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Developer "Terminal" Graphic -->
+            <!-- Interactive Developer Code Sandbox -->
             <div class="hero-graphic fade-up" style="transition-delay: 350ms;">
-                <div class="code-window">
+                <div class="code-window interactive-card" id="code-sandbox">
                     <div class="window-header">
                         <div class="window-dots">
                             <span class="dot close"></span>
                             <span class="dot min"></span>
                             <span class="dot max"></span>
                         </div>
-                        <div class="window-title">developer.js</div>
+                        <!-- File Tabs -->
+                        <div class="window-tabs" role="tablist">
+                            <button type="button" class="tab-btn active" data-tab="dev" role="tab" aria-selected="true">
+                                <i class="fa-brands fa-js icon-js"></i> developer.ts
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="stack" role="tab" aria-selected="false">
+                                <i class="fa-solid fa-layer-group icon-json"></i> stack.json
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="status" role="tab" aria-selected="false">
+                                <i class="fa-solid fa-terminal icon-sh"></i> status.sh
+                            </button>
+                        </div>
+                        <!-- Quick Code Actions -->
+                        <div class="window-actions">
+                            <button type="button" class="code-action-btn" id="copy-code-btn" title="Copy Code" aria-label="Copy Code">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button type="button" class="code-action-btn run-btn" id="run-code-btn" title="Run Code" aria-label="Run Code">
+                                <i class="fa-solid fa-play"></i> Run
+                            </button>
+                        </div>
                     </div>
+
                     <div class="window-body">
-                        <pre><code><span class="keyword">const</span> developer <span class="operator">=</span> {
+                        <!-- Tab 1: developer.ts -->
+                        <div class="tab-content active" id="tab-dev">
+                            <pre><code><span class="keyword">const</span> prasanth = {
   <span class="property">name</span>: <span class="string">'Prasanth S'</span>,
-  <span class="property">location</span>: <span class="string">'Dharmapuri, TN'</span>,
-  <span class="property">focus</span>: [
-    <span class="string">'Full Stack Web'</span>,
-    <span class="string">'Mobile Apps'</span>,
-    <span class="string">'API Architecture'</span>
-  ],
-  <span class="method">execute</span>: <span class="keyword">function</span>() {
-    <span class="keyword">return</span> <span class="keyword">this</span>.focus.map(skill <span class="operator">=></span> 
-        <span class="method">buildSolution</span>(skill));
+  <span class="property">role</span>: <span class="string">'Full Stack &amp; Mobile Engineer'</span>,
+  <span class="property">location</span>: <span class="string">'Dharmapuri, TN, India'</span>,
+  <span class="property">specialization</span>: [<span class="string">'Full Stack'</span>, <span class="string">'Mobile Architecture'</span>, <span class="string">'APIs'</span>],
+  <span class="property">activeStatus</span>: <span class="string">'Ready for Deployment 🚀'</span>
+};
+
+<span class="comment">// Execute build workflow</span>
+<span class="keyword">export async function</span> <span class="method">buildEngine</span>() {
+  <span class="keyword">return await</span> prasanth.specialization.<span class="method">map</span>(tech => <span class="method">deployRobustApp</span>(tech));
+}</code></pre>
+                        </div>
+
+                        <!-- Tab 2: stack.json -->
+                        <div class="tab-content" id="tab-stack">
+                            <pre><code>{
+  <span class="property">"frontend"</span>: [<span class="string">"React JS"</span>, <span class="string">"React Native"</span>, <span class="string">"Angular JS"</span>, <span class="string">"Tailwind"</span>],
+  <span class="property">"backend"</span>: [<span class="string">"Node.js"</span>, <span class="string">"Express"</span>, <span class="string">"Java"</span>, <span class="string">"REST APIs"</span>],
+  <span class="property">"databases"</span>: [<span class="string">"MySQL"</span>, <span class="string">"Firebase"</span>, <span class="string">"Cloudinary"</span>],
+  <span class="property">"education"</span>: {
+    <span class="property">"degree"</span>: <span class="string">"MCA (Master of Computer Applications)"</span>,
+    <span class="property">"specialization"</span>: <span class="string">"Data Science PG Diploma"</span>
   }
-};</code></pre>
+}</code></pre>
+                        </div>
+
+                        <!-- Tab 3: status.sh -->
+                        <div class="tab-content" id="tab-status">
+                            <pre><code><span class="comment">#!/bin/bash</span>
+<span class="keyword">echo</span> <span class="string">"Checking runtime health..."</span>
+<span class="keyword">sleep</span> 0.2
+<span class="keyword">echo</span> <span class="string">"✓ Architecture: Clean &amp; Modular"</span>
+<span class="keyword">echo</span> <span class="string">"✓ REST Endpoints: 100% Operational"</span>
+<span class="keyword">echo</span> <span class="string">"✓ Ready for interview and collaboration."</span></code></pre>
+                        </div>
+
+                        <!-- Terminal Output Drawer -->
+                        <div class="terminal-drawer" id="terminal-drawer">
+                            <div class="terminal-header">
+                                <span class="terminal-title"><i class="fa-solid fa-circle-check text-success"></i> Terminal Output</span>
+                                <button type="button" class="close-term-btn" id="close-term-btn" aria-label="Close terminal">&times;</button>
+                            </div>
+                            <div class="terminal-content" id="terminal-output">
+                                <p class="term-line"><span class="term-prompt">$</span> node --inspect developer.ts</p>
+                                <p class="term-line text-cyan">[System] Initializing microservices &amp; UI bundles...</p>
+                                <p class="term-line text-green">✔ Build successful! Output: High-Performance Full Stack Engineer.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -106,33 +249,65 @@
 
         <!-- About Section -->
         <section id="about" class="section container fade-up">
-            <h2 class="section-title">01. <span class="title-text">About <span class="highlight">Me</span></span></h2>
+            <div class="section-header">
+                <span class="section-tag">01. Discovery</span>
+                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+                <div class="section-line"></div>
+            </div>
+
             <div class="grid-2 align-center">
-                <div class="about-text">
-                    <p>I am an Application Developer with hands-on experience in web and Android development. My expertise lies in building responsive frontend interfaces using React JS and React Native, along with robust backend services using Node.js and MySQL.</p>
-                    <p>I specialize in integrating frontend interfaces with secure backend services and have significant experience in RESTful API development and structured database management.</p>
-                    <p>Currently, I am expanding my knowledge in Data Science and continuing to build scalable digital solutions.</p>
+                <div class="about-text-wrapper">
+                    <p class="lead-text">
+                        I am an energetic <strong class="text-contrast">Application Developer</strong> with a track record in developing high-performance web and mobile software ecosystems.
+                    </p>
+                    <p>
+                        My core strengths center around crafting reactive frontend experiences using 
+                        <strong class="text-contrast">React JS</strong> and <strong class="text-contrast">React Native</strong>, backed by high-throughput backend services engineered with 
+                        <strong class="text-contrast">Node.js</strong> and structured relational architecture in <strong class="text-contrast">MySQL</strong>.
+                    </p>
+                    <p>
+                        From designing seamless cross-platform micro-learning apps to building end-to-end invoice automation engines, I bridge clean user experience with bulletproof server architectures. Currently, I am also deepening my skill set in <strong class="text-contrast">Data Science &amp; Analytics</strong> to build data-intelligent digital products.
+                    </p>
+
+                    <div class="about-quick-tags">
+                        <span class="pill-badge"><i class="fa-solid fa-bolt"></i> Fast Prototyping</span>
+                        <span class="pill-badge"><i class="fa-solid fa-shield-halved"></i> Secure APIs</span>
+                        <span class="pill-badge"><i class="fa-solid fa-code-branch"></i> Git / CI Workflows</span>
+                    </div>
                 </div>
+
+                <!-- Philosophy / Pillars Cards -->
                 <div class="philosophy-cards">
-                    <div class="phil-card">
-                        <i class="fa-solid fa-code phil-icon"></i>
+                    <div class="phil-card interactive-card">
+                        <div class="phil-icon-box">
+                            <i class="fa-solid fa-cubes-stacked phil-icon"></i>
+                        </div>
                         <h4>Clean Architecture</h4>
-                        <p>Writing maintainable, DRY code.</p>
+                        <p>Maintainable, modular code adhering to DRY principles and solid patterns.</p>
                     </div>
-                    <div class="phil-card">
-                        <i class="fa-solid fa-server phil-icon"></i>
-                        <h4>API-First</h4>
-                        <p>Designing robust data layers.</p>
+
+                    <div class="phil-card interactive-card">
+                        <div class="phil-icon-box">
+                            <i class="fa-solid fa-server phil-icon"></i>
+                        </div>
+                        <h4>API-First Design</h4>
+                        <p>Constructing well-documented, secure, and fast RESTful microservices.</p>
                     </div>
-                    <div class="phil-card">
-                        <i class="fa-solid fa-mobile-screen phil-icon"></i>
+
+                    <div class="phil-card interactive-card">
+                        <div class="phil-icon-box">
+                            <i class="fa-solid fa-mobile-screen phil-icon"></i>
+                        </div>
                         <h4>Mobile Native</h4>
-                        <p>Creating seamless experiences.</p>
+                        <p>Smooth 60fps gesture handling, responsive layouts, and cross-platform native feel.</p>
                     </div>
-                    <div class="phil-card">
-                        <i class="fa-solid fa-database phil-icon"></i>
+
+                    <div class="phil-card interactive-card">
+                        <div class="phil-icon-box">
+                            <i class="fa-solid fa-database phil-icon"></i>
+                        </div>
                         <h4>Data Modeling</h4>
-                        <p>Structuring scalable databases.</p>
+                        <p>Normalized relational schemas, indexed queries, and reliable persistence.</p>
                     </div>
                 </div>
             </div>
@@ -140,62 +315,94 @@
 
         <!-- Tech Stack Section -->
         <section id="stack" class="section container fade-up">
-            <h2 class="section-title">02. <span class="title-text">Tech <span class="highlight">Stack</span></span></h2>
+            <div class="section-header">
+                <span class="section-tag">02. Capabilities</span>
+                <h2 class="section-title">Tech <span class="gradient-text">Stack</span></h2>
+                <div class="section-line"></div>
+            </div>
+
+            <p class="section-subtitle">
+                A curated suite of modern technologies, libraries, and frameworks I leverage to ship production-ready applications.
+            </p>
 
             <div class="stack-grid">
                 <!-- Mobile Dev -->
-                <div class="stack-category card fade-up">
+                <div class="stack-category card interactive-card fade-up">
                     <div class="category-header">
-                        <i class="fa-solid fa-mobile-screen-button"></i> Mobile
+                        <div class="category-icon-box">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <div>
+                            <h3>Mobile Apps</h3>
+                            <span class="cat-count">Cross-Platform &amp; Native</span>
+                        </div>
                     </div>
                     <div class="tech-tags">
-                        <span class="tech-tag">React Native</span>
-                        <span class="tech-tag">Expo</span>
-                        <span class="tech-tag">Android Dev</span>
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">XML</span>
+                        <span class="tech-tag"><i class="fa-brands fa-react text-cyan"></i> React Native</span>
+                        <span class="tech-tag"><i class="fa-solid fa-bolt text-yellow"></i> Expo</span>
+                        <span class="tech-tag"><i class="fa-brands fa-android text-green"></i> Android Dev</span>
+                        <span class="tech-tag"><i class="fa-brands fa-java text-orange"></i> Java</span>
+                        <span class="tech-tag"><i class="fa-solid fa-code text-blue"></i> XML</span>
                     </div>
                 </div>
 
                 <!-- Frontend -->
-                <div class="stack-category card fade-up" style="transition-delay: 100ms;">
+                <div class="stack-category card interactive-card fade-up" style="transition-delay: 100ms;">
                     <div class="category-header">
-                        <i class="fa-solid fa-layer-group"></i> Frontend
+                        <div class="category-icon-box">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <h3>Frontend</h3>
+                            <span class="cat-count">Reactive &amp; Dynamic UI</span>
+                        </div>
                     </div>
                     <div class="tech-tags">
-                        <span class="tech-tag">React JS</span>
-                        <span class="tech-tag">Angular JS</span>
-                        <span class="tech-tag">HTML5/CSS3</span>
-                        <span class="tech-tag">JSP</span>
-                        <span class="tech-tag">Tailwind</span>
+                        <span class="tech-tag"><i class="fa-brands fa-react text-cyan"></i> React JS</span>
+                        <span class="tech-tag"><i class="fa-brands fa-angular text-red"></i> Angular JS</span>
+                        <span class="tech-tag"><i class="fa-brands fa-html5 text-orange"></i> HTML5 / CSS3</span>
+                        <span class="tech-tag"><i class="fa-solid fa-file-code text-purple"></i> JSP</span>
+                        <span class="tech-tag"><i class="fa-solid fa-wind text-cyan"></i> Tailwind CSS</span>
                     </div>
                 </div>
 
                 <!-- Backend -->
-                <div class="stack-category card fade-up" style="transition-delay: 200ms;">
+                <div class="stack-category card interactive-card fade-up" style="transition-delay: 200ms;">
                     <div class="category-header">
-                        <i class="fa-solid fa-server"></i> Backend
+                        <div class="category-icon-box">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <div>
+                            <h3>Backend</h3>
+                            <span class="cat-count">APIs &amp; Microservices</span>
+                        </div>
                     </div>
                     <div class="tech-tags">
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">PHP</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">REST APIs</span>
+                        <span class="tech-tag"><i class="fa-brands fa-node-js text-green"></i> Node.js</span>
+                        <span class="tech-tag"><i class="fa-brands fa-java text-orange"></i> Java</span>
+                        <span class="tech-tag"><i class="fa-brands fa-php text-purple"></i> PHP</span>
+                        <span class="tech-tag"><i class="fa-brands fa-python text-yellow"></i> Python</span>
+                        <span class="tech-tag"><i class="fa-solid fa-network-wired text-cyan"></i> REST APIs</span>
                     </div>
                 </div>
 
                 <!-- Database & Tools -->
-                <div class="stack-category card fade-up" style="transition-delay: 300ms;">
+                <div class="stack-category card interactive-card fade-up" style="transition-delay: 300ms;">
                     <div class="category-header">
-                        <i class="fa-solid fa-toolbox"></i> Database & Tools
+                        <div class="category-icon-box">
+                            <i class="fa-solid fa-toolbox"></i>
+                        </div>
+                        <div>
+                            <h3>Database &amp; Tools</h3>
+                            <span class="cat-count">Storage &amp; Pipelines</span>
+                        </div>
                     </div>
                     <div class="tech-tags">
-                        <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">Firebase</span>
-                        <span class="tech-tag">Cloudinary</span>
-                        <span class="tech-tag">Git</span>
-                        <span class="tech-tag">Postman</span>
+                        <span class="tech-tag"><i class="fa-solid fa-database text-blue"></i> MySQL</span>
+                        <span class="tech-tag"><i class="fa-solid fa-fire text-orange"></i> Firebase</span>
+                        <span class="tech-tag"><i class="fa-solid fa-cloud text-cyan"></i> Cloudinary</span>
+                        <span class="tech-tag"><i class="fa-brands fa-git-alt text-red"></i> Git &amp; GitHub</span>
+                        <span class="tech-tag"><i class="fa-solid fa-paper-plane text-orange"></i> Postman</span>
                     </div>
                 </div>
             </div>
@@ -203,202 +410,436 @@
 
         <!-- Featured Projects Section -->
         <section id="projects" class="section container fade-up">
-            <h2 class="section-title">03. <span class="title-text">Featured <span class="highlight">Work</span></span>
-            </h2>
+            <div class="section-header">
+                <span class="section-tag">03. Portfolio</span>
+                <h2 class="section-title">Featured <span class="gradient-text">Work</span></h2>
+                <div class="section-line"></div>
+            </div>
+
+            <p class="section-subtitle">
+                A selection of high-impact engineering projects spanning micro-learning mobile apps, invoice management engines, and real-time scheduling utilities.
+            </p>
 
             <div class="projects-list">
 
-                <!-- Project 1 -->
-                <div class="project-item card fade-up">
-                    <div class="project-content">
-                        <div class="project-overline">MCA PG Project</div>
-                        <h3 class="project-title">STUDYFLOW</h3>
-                        <div class="project-type">Micro Learning Mobile Application</div>
+                <!-- Project 1: STUDYFLOW -->
+                <article class="project-item card interactive-card fade-up">
+                    <div class="project-card-grid">
+                        <div class="project-content">
+                            <div class="project-badge-row">
+                                <span class="project-overline">MCA PG Project</span>
+                                <span class="project-status-pill"><span class="pulse-light"></span> Mobile Platform</span>
+                            </div>
+                            <h3 class="project-title">STUDYFLOW</h3>
+                            <div class="project-type">Micro Learning Mobile Application</div>
 
-                        <div class="project-description-box">
-                            <p>A scalable micro-learning mobile platform designed to deliver short, summarized
-                                educational modules through a structured API-based backend.</p>
-                            <ul class="project-highlights">
-                                <li>Developed RESTful APIs using Node.js</li>
-                                <li>Integrated MySQL database for structured data management</li>
-                                <li>Implemented cloud-based media storage via Cloudinary</li>
-                                <li>Designed modular UI using React Native</li>
-                            </ul>
+                            <div class="project-description-box">
+                                <p>
+                                    A high-performance mobile educational ecosystem designed to empower students through bite-sized, summarized modules powered by an asynchronous Node.js backend architecture.
+                                </p>
+                                <ul class="project-highlights">
+                                    <li>Architected high-throughput RESTful endpoints using Node.js &amp; Express</li>
+                                    <li>Integrated structured relational MySQL storage for user milestones and quiz records</li>
+                                    <li>Connected cloud media storage pipelines using Cloudinary CDN</li>
+                                    <li>Constructed modular, reusable UI components in React Native with smooth transitions</li>
+                                </ul>
+                            </div>
+
+                            <div class="project-tech-list">
+                                <span>React Native</span>
+                                <span>Node.js</span>
+                                <span>MySQL</span>
+                                <span>Cloudinary</span>
+                                <span>TypeScript</span>
+                                <span>REST APIs</span>
+                            </div>
+
+                            <div class="project-links">
+                                <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                    <i class="fa-brands fa-github"></i> Repository
+                                </a>
+                                <a href="#contact" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-comment-dots"></i> Discuss Architecture
+                                </a>
+                            </div>
                         </div>
 
-                        <div class="project-tech-list">
-                            <span>React Native</span>
-                            <span>Node.js</span>
-                            <span>MySQL</span>
-                            <span>Cloudinary</span>
-                            <span>TypeScript</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-item card fade-up">
-                    <div class="project-content">
-                        <div class="project-overline">Full Stack System</div>
-                        <h3 class="project-title">Invoice Generator</h3>
-                        <div class="project-type">Web Application</div>
-
-                        <div class="project-description-box">
-                            <p>A dynamic invoice management system designed for client handling and structured invoice
-                                creation, ensuring secure data handling and validation.</p>
-                            <ul class="project-highlights">
-                                <li>REST API-driven invoice generation</li>
-                                <li>CRUD operations managed with MySQL</li>
-                                <li>Backend validation implementations</li>
-                                <li>Comprehensive API testing via Postman</li>
-                            </ul>
-                        </div>
-
-                        <div class="project-tech-list">
-                            <span>React JS</span>
-                            <span>Node.js</span>
-                            <span>MySQL</span>
-                            <span>Postman</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-item card fade-up">
-                    <div class="project-content">
-                        <div class="project-overline">UG Project</div>
-                        <h3 class="project-title">SHC Reminder</h3>
-                        <div class="project-type">Android Application</div>
-
-                        <div class="project-description-box">
-                            <p>A mobile reminder application developed for scheduling and notifying departmental
-                                academic sessions with a structured notification workflow.</p>
-                            <ul class="project-highlights">
-                                <li>Implemented background scheduling logic using Java</li>
-                                <li>Integrated Firebase for real-time backend services</li>
-                            </ul>
-                        </div>
-
-                        <div class="project-tech-list">
-                            <span>Android Studio</span>
-                            <span>Java</span>
-                            <span>Firebase</span>
+                        <!-- Project Visual Graphic -->
+                        <div class="project-visual-pane">
+                            <div class="visual-mockup-frame">
+                                <div class="mockup-top-bar">
+                                    <span class="mock-dot"></span>
+                                    <span class="mock-dot"></span>
+                                    <span class="mock-dot"></span>
+                                    <span class="mock-title">studyflow-mobile-client</span>
+                                </div>
+                                <div class="mockup-preview-screen">
+                                    <div class="mock-ui-header">
+                                        <div class="mock-avatar"></div>
+                                        <div class="mock-bar bar-long"></div>
+                                    </div>
+                                    <div class="mock-card">
+                                        <div class="mock-bar bar-short"></div>
+                                        <div class="mock-bar bar-med"></div>
+                                        <div class="mock-badge">Active Module: REST APIs</div>
+                                    </div>
+                                    <div class="mock-stats-row">
+                                        <div class="mock-metric"><span>98%</span> Score</div>
+                                        <div class="mock-metric"><span>12/12</span> Lessons</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </article>
+
+                <!-- Project 2: Invoice Generator -->
+                <article class="project-item card interactive-card fade-up" style="transition-delay: 100ms;">
+                    <div class="project-card-grid">
+                        <div class="project-content">
+                            <div class="project-badge-row">
+                                <span class="project-overline">Full Stack Enterprise</span>
+                                <span class="project-status-pill"><span class="pulse-light"></span> Web System</span>
+                            </div>
+                            <h3 class="project-title">Invoice Generator</h3>
+                            <div class="project-type">Dynamic Enterprise Invoicing Solution</div>
+
+                            <div class="project-description-box">
+                                <p>
+                                    A complete web-based billing and customer billing ledger application designed for fast, accurate quotation creation, PDF generation, and automated tax calculations.
+                                </p>
+                                <ul class="project-highlights">
+                                    <li>Implemented reliable CRUD transaction workflows via relational MySQL engines</li>
+                                    <li>Created rigorous server-side payload validation and authentication checks</li>
+                                    <li>Tested comprehensive REST API endpoints under multiple stress scenarios with Postman</li>
+                                    <li>Designed responsive billing dashboard views with React JS and dynamic computation</li>
+                                </ul>
+                            </div>
+
+                            <div class="project-tech-list">
+                                <span>React JS</span>
+                                <span>Node.js</span>
+                                <span>MySQL</span>
+                                <span>Postman</span>
+                                <span>Express</span>
+                            </div>
+
+                            <div class="project-links">
+                                <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                    <i class="fa-brands fa-github"></i> Repository
+                                </a>
+                                <a href="#contact" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-comment-dots"></i> Request Demo
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project Visual Graphic -->
+                        <div class="project-visual-pane">
+                            <div class="visual-mockup-frame">
+                                <div class="mockup-top-bar">
+                                    <span class="mock-dot"></span>
+                                    <span class="mock-dot"></span>
+                                    <span class="mock-dot"></span>
+                                    <span class="mock-title">invoice-engine-v1</span>
+                                </div>
+                                <div class="mockup-preview-screen">
+                                    <div class="mock-ui-header">
+                                        <div class="mock-bar bar-med"></div>
+                                        <div class="mock-badge-success">PAID</div>
+                                    </div>
+                                    <div class="mock-table">
+                                        <div class="mock-table-row"><span>Item A</span><span>$450.00</span></div>
+                                        <div class="mock-table-row"><span>Cloud Infrastructure</span><span>$820.00</span></div>
+                                        <div class="mock-table-row total"><span>Total Balance</span><span>$1,270.00</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: SHC Reminder -->
+                <article class="project-item card interactive-card fade-up" style="transition-delay: 200ms;">
+                    <div class="project-card-grid">
+                        <div class="project-content">
+                            <div class="project-badge-row">
+                                <span class="project-overline">UG Final Project</span>
+                                <span class="project-status-pill"><span class="pulse-light"></span> Android App</span>
+                            </div>
+                            <h3 class="project-title">SHC Reminder</h3>
+                            <div class="project-type">Academic Session Alert &amp; Task Scheduler</div>
+
+                            <div class="project-description-box">
+                                <p>
+                                    A native mobile application built for college faculty and student groups to coordinate department lecture schedules, assignment deadlines, and emergency academic alerts.
+                                </p>
+                                <ul class="project-highlights">
+                                    <li>Programmed reliable Android background alarms and notification service dispatchers in Java</li>
+                                    <li>Integrated Firebase Realtime Database for instantaneous announcement synchronization</li>
+                                    <li>Engineered intuitive UI with Android Studio XML views and custom calendar adapters</li>
+                                </ul>
+                            </div>
+
+                            <div class="project-tech-list">
+                                <span>Android Studio</span>
+                                <span>Java</span>
+                                <span>Firebase</span>
+                                <span>AlarmManager</span>
+                            </div>
+
+                            <div class="project-links">
+                                <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                    <i class="fa-brands fa-github"></i> Repository
+                                </a>
+                                <a href="#contact" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-comment-dots"></i> Inquire
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project Visual Graphic -->
+                        <div class="project-visual-pane">
+                            <div class="visual-mockup-frame">
+                                <div class="mockup-top-bar">
+                                    <span class="mock-dot"></span>
+                                    <span class="mock-dot"></span>
+                                    <span class="mock-dot"></span>
+                                    <span class="mock-title">android-shc-reminder</span>
+                                </div>
+                                <div class="mockup-preview-screen">
+                                    <div class="mock-bell-icon"><i class="fa-solid fa-bell text-yellow"></i></div>
+                                    <div class="mock-card">
+                                        <div class="mock-bar bar-long"></div>
+                                        <div class="mock-bar bar-short"></div>
+                                        <div class="mock-badge">Next: Lab Session @ 10:30 AM</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
 
             </div>
         </section>
 
         <!-- Experience & Education Section -->
         <section id="experience" class="section container fade-up">
-            <h2 class="section-title">04. <span class="title-text">Experience & <span
-                        class="highlight">Education</span></span></h2>
+            <div class="section-header">
+                <span class="section-tag">04. Trajectory</span>
+                <h2 class="section-title">Experience &amp; <span class="gradient-text">Education</span></h2>
+                <div class="section-line"></div>
+            </div>
 
             <div class="grid-2">
-                <!-- Left Column: Experience -->
-                <div>
-                    <h3 class="subsection-title"><i class="fa-solid fa-briefcase"></i> Internships</h3>
+                <!-- Column 1: Internships & Work Experience -->
+                <div class="timeline-column">
+                    <h3 class="subsection-title">
+                        <i class="fa-solid fa-briefcase highlight-icon"></i> Professional Internships
+                    </h3>
 
-                    <div class="history-item fade-up">
-                        <div class="history-header">
-                            <h4 class="history-role">Full Stack Dev Intern <span class="history-company">@
-                                    QUEENBUG TECHNOLOGIES</span></h4>
-                            <span class="history-date">April 2025 - May 2025</span>
+                    <div class="timeline-wrapper">
+                        <!-- Internship 1 -->
+                        <div class="timeline-card card interactive-card fade-up">
+                            <div class="timeline-pin"></div>
+                            <div class="history-header">
+                                <h4 class="history-role">
+                                    Full Stack Dev Intern
+                                    <span class="history-company">@ QUEENBUG TECHNOLOGIES</span>
+                                </h4>
+                                <span class="history-date"><i class="fa-regular fa-calendar"></i> April 2025 - May 2025</span>
+                            </div>
+                            <ul class="history-details">
+                                <li>Engineered seamless client-server integrations connecting robust frontend screens with secure backend services.</li>
+                                <li>Designed and validated REST APIs with standard HTTP protocols and clean JSON schemas.</li>
+                                <li>Executed optimized MySQL queries and managed data integrity across multiple client workflows.</li>
+                                <li>Boosted system data security standards and reduced endpoint latency.</li>
+                            </ul>
                         </div>
-                        <ul class="history-details">
-                            <li>Worked on connecting robust frontend interfaces with secure backend architectures.</li>
-                            <li>Designed and tested REST APIs.</li>
-                            <li>Managed complex MySQL database operations.</li>
-                            <li>Improved overall application performance and data security.</li>
-                        </ul>
-                    </div>
 
-                    <div class="history-item fade-up" style="transition-delay: 100ms;">
-                        <div class="history-header">
-                            <h4 class="history-role">Mobile App Intern <span class="history-company">@ Tecxy INC</span>
-                            </h4>
-                            <span class="history-date">Dec 2025 - Apr 2026</span>
+                        <!-- Internship 2 -->
+                        <div class="timeline-card card interactive-card fade-up" style="transition-delay: 150ms;">
+                            <div class="timeline-pin"></div>
+                            <div class="history-header">
+                                <h4 class="history-role">
+                                    Mobile App Intern
+                                    <span class="history-company">@ Tecxy INC</span>
+                                </h4>
+                                <span class="history-date"><i class="fa-regular fa-calendar"></i> Dec 2025 - Apr 2026</span>
+                            </div>
+                            <ul class="history-details">
+                                <li>Drove core frontend development for the flagship <strong>'STUDYFLOW'</strong> cross-platform mobile infrastructure.</li>
+                                <li>Engineered adaptive UI components ensuring optimal rendering across diverse smartphone aspect ratios.</li>
+                                <li>Connected backend API endpoints and established state synchronization for offline capabilities.</li>
+                            </ul>
                         </div>
-                        <ul class="history-details">
-                            <li>Contributed directly to the 'STUDYFLOW' mobile application infrastructure.</li>
-                            <li>Implemented dynamic UI components for cross-platform usage.</li>
-                            <li>Integrated backend API endpoints and handled mobile business logic mapping.</li>
-                        </ul>
                     </div>
                 </div>
 
-                <!-- Right Column: Education -->
-                <div>
-                    <h3 class="subsection-title"><i class="fa-solid fa-graduation-cap"></i> Academics</h3>
+                <!-- Column 2: Education & Certifications -->
+                <div class="timeline-column">
+                    <h3 class="subsection-title">
+                        <i class="fa-solid fa-graduation-cap highlight-icon"></i> Academic Credentials
+                    </h3>
 
-                    <div class="history-item fade-up" style="transition-delay: 200ms;">
-                        <div class="history-header">
-                            <h4 class="history-role">Master of Computer Applications</h4>
-                            <span class="history-date">2024 - 2026</span>
+                    <div class="timeline-wrapper">
+                        <!-- Degree 1 -->
+                        <div class="timeline-card card interactive-card fade-up">
+                            <div class="timeline-pin"></div>
+                            <div class="history-header">
+                                <h4 class="history-role">Master of Computer Applications</h4>
+                                <span class="history-date"><i class="fa-regular fa-calendar"></i> 2024 - 2026</span>
+                            </div>
+                            <p class="history-institution">
+                                <i class="fa-solid fa-building-columns"></i> Sacred Heart College (Autonomous), Tirupattur
+                            </p>
+                            <p class="history-context">Advanced software engineering, distributed systems &amp; database design.</p>
                         </div>
-                        <p class="history-context">Sacred Heart College (Autonomous), Tirupattur</p>
+
+                        <!-- Degree 2 -->
+                        <div class="timeline-card card interactive-card fade-up" style="transition-delay: 100ms;">
+                            <div class="timeline-pin"></div>
+                            <div class="history-header">
+                                <h4 class="history-role">PG Diploma in Data Science</h4>
+                                <span class="history-date"><i class="fa-regular fa-calendar"></i> 2025 - 2026</span>
+                            </div>
+                            <p class="history-institution">
+                                <i class="fa-solid fa-chart-line"></i> Specialized Post-Graduate Certification
+                            </p>
+                            <p class="history-context">Statistical modeling, data pipelines, predictive analytics &amp; exploratory data analysis.</p>
+                        </div>
+
+                        <!-- Degree 3 -->
+                        <div class="timeline-card card interactive-card fade-up" style="transition-delay: 200ms;">
+                            <div class="timeline-pin"></div>
+                            <div class="history-header">
+                                <h4 class="history-role">Bachelor of Computer Applications</h4>
+                                <span class="history-date"><i class="fa-regular fa-calendar"></i> 2020 - 2023</span>
+                            </div>
+                            <p class="history-institution">
+                                <i class="fa-solid fa-graduation-cap"></i> Undergraduate Foundation
+                            </p>
+                            <p class="history-context">Object-oriented programming, data structures, algorithms, and web programming fundamentals.</p>
+                        </div>
                     </div>
 
-                    <div class="history-item fade-up" style="transition-delay: 300ms;">
-                        <div class="history-header">
-                            <h4 class="history-role">PG Diploma in Data Science</h4>
-                            <span class="history-date">2025 - 2026</span>
+                    <!-- Certifications Block -->
+                    <div class="certifications-block fade-up" style="transition-delay: 300ms;">
+                        <h4 class="certs-header"><i class="fa-solid fa-certificate highlight-icon"></i> Verified Certifications</h4>
+                        <div class="cert-grid">
+                            <div class="cert-item card interactive-card">
+                                <div class="cert-badge-icon"><i class="fa-solid fa-brain"></i></div>
+                                <div>
+                                    <h5>Mastering AI Tools</h5>
+                                    <p>AI-assisted coding, automation pipelines &amp; developer productivity enhancements.</p>
+                                </div>
+                            </div>
+                            <div class="cert-item card interactive-card">
+                                <div class="cert-badge-icon"><i class="fa-solid fa-wrench"></i></div>
+                                <div>
+                                    <h5>Mastering Tech Tools</h5>
+                                    <p>DevOps toolchains, version control, modern build systems &amp; debugging.</p>
+                                </div>
+                            </div>
                         </div>
-                        <p class="history-context">Advanced analytics & data modeling.</p>
                     </div>
-
-                    <div class="history-item fade-up" style="transition-delay: 400ms;">
-                        <div class="history-header">
-                            <h4 class="history-role">Bachelor of Computer Applications</h4>
-                            <span class="history-date">2020 - 2023</span>
-                        </div>
-                        <p class="history-context">Foundational computer science principles.</p>
-                    </div>
-
-                    <h3 class="subsection-title" style="margin-top: 3rem;"><i class="fa-solid fa-certificate"></i>
-                        Certifications</h3>
-                    <ul class="cert-list fade-up">
-                        <li><strong>Mastering AI Tools</strong> <br> <span class="text-muted">AI-assisted coding &
-                                automation workflows</span></li>
-                        <li><strong>Mastering Tech Tools</strong> <br> <span class="text-muted">Modern development
-                                pipeline optimizations</span></li>
-                    </ul>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
         <section id="contact" class="section container fade-up">
-            <h2 class="section-title">05. <span class="title-text">Get In <span class="highlight">Touch</span></span>
-            </h2>
+            <div class="section-header">
+                <span class="section-tag">05. Connect</span>
+                <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+                <div class="section-line"></div>
+            </div>
 
-            <div class="contact-box">
-                <p class="contact-subtitle">I'm currently looking for new opportunities. Whether you have a question or
-                    just want to say hi, my inbox is always open.</p>
+            <div class="contact-box card">
+                <div class="contact-inner-glow"></div>
+                <h3 class="contact-heading">Let's Build Something Exceptional</h3>
+                <p class="contact-subtitle">
+                    I am actively considering full-time software engineering roles, mobile development opportunities, and collaborative technology initiatives. My inbox and phone are open!
+                </p>
 
+                <!-- Interactive Contact Method Cards -->
                 <div class="contact-cards">
-                    <a href="mailto:prasanth82104@gmail.com" class="contact-card card hover-glow">
-                        <i class="fa-solid fa-envelope highlight"></i>
-                        <span>prasanth82104@gmail.com</span>
+                    <a href="mailto:prasanth82104@gmail.com" id="contact-email-card" class="contact-card interactive-card email-card" title="Send email to prasanth82104@gmail.com" data-copy="prasanth82104@gmail.com">
+                        <div class="contact-card-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <span class="contact-card-label">Email Address</span>
+                        <span class="contact-card-val">prasanth82104@gmail.com</span>
+                        <span class="copy-hint"><i class="fa-solid fa-paper-plane"></i> Send Direct Email</span>
                     </a>
 
-                    <a href="tel:+916374097116" class="contact-card card hover-glow">
-                        <i class="fa-solid fa-phone highlight"></i>
-                        <span>+91 63740 97116</span>
+                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="contact-card interactive-card linkedin-card" title="Connect on LinkedIn">
+                        <div class="contact-card-icon">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </div>
+                        <span class="contact-card-label">LinkedIn Profile</span>
+                        <span class="contact-card-val">in/prasanthsakthi21</span>
+                        <span class="copy-hint"><i class="fa-solid fa-arrow-up-right-from-square"></i> Connect on LinkedIn</span>
                     </a>
 
-                    <div class="contact-card card">
-                        <i class="fa-solid fa-location-dot highlight"></i>
-                        <span>Dharmapuri, Tamil Nadu</span>
-                    </div>
+                    <a href="tel:+916374097116" class="contact-card interactive-card phone-card" title="Call or WhatsApp +91 63740 97116">
+                        <div class="contact-card-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <span class="contact-card-label">Phone &amp; WhatsApp</span>
+                        <span class="contact-card-val">+91 63740 97116</span>
+                        <span class="copy-hint"><i class="fa-solid fa-phone-volume"></i> Call Direct</span>
+                    </a>
                 </div>
 
-                <div class="socials hero-socials">
-                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank"
-                        class="social-icon hover-glow"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://github.com/prasanth8214" target="_blank" class="social-icon hover-glow"><i
-                            class="fa-brands fa-github"></i></a>
+                <!-- Location Badge -->
+                <div class="contact-location-pill">
+                    <i class="fa-solid fa-location-dot text-pink"></i>
+                    <span>Based in <strong>Dharmapuri, Tamil Nadu, India</strong> &bull; Open to On-site &amp; Remote Roles Worldwide</span>
+                </div>
+
+                <!-- Quick Message Form -->
+                <div class="quick-contact-wrapper">
+                    <form id="portfolio-contact-form" class="quick-form" action="mailto:prasanth82104@gmail.com" method="GET" enctype="text/plain">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Your Name</label>
+                                <input type="text" id="contact-name" name="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Your Email</label>
+                                <input type="email" id="contact-email" name="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" name="subject" placeholder="Opportunity / Project Collaboration" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="body" rows="4" placeholder="Hi Prasanth, I came across your portfolio and would like to discuss..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary magnetic-btn form-submit-btn">
+                            <span>Send Message Directly</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Socials in Contact -->
+                <div class="socials hero-socials contact-social-row">
+                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="social-icon linkedin-icon" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                        <span class="tooltip">LinkedIn Profile</span>
+                    </a>
+                    <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="social-icon github-icon" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                        <span class="tooltip">GitHub Repository</span>
+                    </a>
+                    <a href="mailto:prasanth82104@gmail.com" class="social-icon email-icon" aria-label="Direct Email" data-copy="prasanth82104@gmail.com">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span class="tooltip">Send Mail / Copy</span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -407,11 +848,32 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <p>Built by Prasanth S &copy; 2026. <br><span
-                style="font-size: 0.8rem; opacity: 0.6; font-family: var(--font-mono);">Clean code, scalable
-                systems.</span></p>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="brand-code">&lt;</span><span class="brand-name">Prasanth S</span><span class="brand-code"> /&gt;</span>
+            </div>
+            <p class="footer-text">
+                Developed by Prasanth &copy; 2026.
+            </p>
+        </div>
     </footer>
 
+    <!-- Toast Notification for Copy Actions -->
+    <div id="toast" class="toast-notification" aria-live="polite">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Floating Back to Top Button with Circular Progress -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Scroll back to top">
+        <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
+            <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.1)" stroke-width="3" fill="transparent" r="20" cx="24" cy="24" />
+            <circle class="progress-ring-circle" id="progress-circle" stroke="var(--accent-primary)" stroke-width="3" stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round" fill="transparent" r="20" cx="24" cy="24" />
+        </svg>
+        <i class="fa-solid fa-arrow-up back-to-top-icon"></i>
+    </button>
+
+    <!-- Custom JavaScript -->
     <script src="script.js"></script>
 </body>
 
