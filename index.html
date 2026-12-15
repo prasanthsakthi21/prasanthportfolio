@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="crimson">
+<html lang="en" data-theme="navy-cream">
 
 <head>
     <meta charset="UTF-8">
@@ -39,7 +39,8 @@
     <header class="navbar-wrapper">
         <nav class="navbar container">
             <a href="#hero" class="nav-brand" aria-label="Prasanth S Homepage">
-                <span class="brand-code">&lt;</span><span class="brand-name">Prasanth S</span><span class="brand-code"> /&gt;</span>
+                <span class="brand-code">&lt;</span><span class="brand-name">Prasanth S</span><span class="brand-code">
+                    /&gt;</span>
             </a>
 
             <!-- Desktop Navigation Menu -->
@@ -54,7 +55,8 @@
             <!-- Header Actions: Mobile Toggle -->
             <div class="nav-controls">
                 <!-- Mobile Menu Button -->
-                <button type="button" class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+                <button type="button" class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation menu"
+                    aria-expanded="false">
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
@@ -70,11 +72,12 @@
                 <li><a href="#about" class="drawer-link"><span class="nav-num">01.</span> About</a></li>
                 <li><a href="#stack" class="drawer-link"><span class="nav-num">02.</span> Tech Stack</a></li>
                 <li><a href="#projects" class="drawer-link"><span class="nav-num">03.</span> Featured Projects</a></li>
-                <li><a href="#experience" class="drawer-link"><span class="nav-num">04.</span> Experience &amp; Education</a></li>
+                <li><a href="#experience" class="drawer-link"><span class="nav-num">04.</span> Experience &amp;
+                        Education</a></li>
                 <li><a href="#contact" class="drawer-link"><span class="nav-num">05.</span> Contact</a></li>
             </ul>
             <div class="drawer-resume">
-                <a href="Prasanth_S.pdf" download class="btn btn-primary btn-full">
+                <a href="S_Prasanth.pdf" download class="btn btn-primary btn-full">
                     <i class="fa-solid fa-file-arrow-down"></i> Download Resume
                 </a>
             </div>
@@ -88,6 +91,7 @@
         <section id="hero" class="container hero">
             <div class="hero-content">
                 <div class="status-badge fade-up">
+                    <img src="prasanth-photo.jpg" alt="Prasanth S" class="hero-mini-avatar">
                     <span class="status-dot"></span>
                     <span class="status-text">Available for Full-Time &amp; High-Impact Roles</span>
                 </div>
@@ -98,13 +102,15 @@
 
                 <div class="hero-subtitle-container fade-up" style="transition-delay: 100ms;">
                     <h2 class="hero-subtitle">
-                        I engineer <span id="typewriter" class="highlight-typewriter"></span><span class="cursor"></span>
+                        I engineer <span id="typewriter" class="highlight-typewriter"></span><span
+                            class="cursor"></span>
                     </h2>
                 </div>
 
                 <p class="hero-desc fade-up" style="transition-delay: 200ms;">
-                    Full Stack &amp; Mobile Engineer specializing in architecting resilient REST APIs, 
-                    scalable database backends, and sleek cross-platform interfaces with React JS, React Native &amp; Node.js.
+                    Full Stack &amp; Mobile Engineer specializing in architecting resilient REST APIs,
+                    scalable database backends, and sleek cross-platform interfaces with React JS, React Native &amp;
+                    Node.js.
                 </p>
 
                 <!-- Hero Actions -->
@@ -125,11 +131,13 @@
                         <i class="fa-solid fa-envelope"></i>
                         <span class="tooltip">Contact &amp; Email</span>
                     </a>
-                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="social-icon linkedin-icon" aria-label="LinkedIn Profile">
+                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                        class="social-icon linkedin-icon" aria-label="LinkedIn Profile">
                         <i class="fa-brands fa-linkedin-in"></i>
                         <span class="tooltip">LinkedIn Profile</span>
                     </a>
-                    <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="social-icon github-icon" aria-label="GitHub Profile">
+                    <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                        class="social-icon github-icon" aria-label="GitHub Profile">
                         <i class="fa-brands fa-github"></i>
                         <span class="tooltip">GitHub</span>
                     </a>
@@ -160,7 +168,12 @@
 
             <!-- Interactive Developer Code Sandbox -->
             <div class="hero-graphic fade-up" style="transition-delay: 350ms;">
+                <span class="hud-corner top-left" aria-hidden="true"></span>
+                <span class="hud-corner top-right" aria-hidden="true"></span>
+                <span class="hud-corner bottom-left" aria-hidden="true"></span>
+                <span class="hud-corner bottom-right" aria-hidden="true"></span>
                 <div class="code-window interactive-card" id="code-sandbox">
+                    <div class="holo-scanline" aria-hidden="true"></div>
                     <div class="window-header">
                         <div class="window-dots">
                             <span class="dot close"></span>
@@ -181,13 +194,30 @@
                         </div>
                         <!-- Quick Code Actions -->
                         <div class="window-actions">
-                            <button type="button" class="code-action-btn" id="copy-code-btn" title="Copy Code" aria-label="Copy Code">
+                            <span class="sandbox-live-pill" aria-hidden="true"><span class="sandbox-live-dot"></span>
+                                AI.LIVE</span>
+                            <button type="button" class="code-action-btn" id="copy-code-btn" title="Copy Code"
+                                aria-label="Copy Code">
                                 <i class="fa-regular fa-copy"></i>
                             </button>
-                            <button type="button" class="code-action-btn run-btn" id="run-code-btn" title="Run Code" aria-label="Run Code">
+                            <button type="button" class="code-action-btn run-btn" id="run-code-btn" title="Run Code"
+                                aria-label="Run Code">
                                 <i class="fa-solid fa-play"></i> Run
                             </button>
                         </div>
+                    </div>
+
+                    <!-- AI / Robotics Neural Telemetry Strip -->
+                    <div class="ai-telemetry-strip" aria-hidden="true">
+                        <div class="ai-core-unit">
+                            <span class="ai-core-orb"></span>
+                            <span class="ai-core-label">NEURAL.CORE // v4.2</span>
+                        </div>
+                        <div class="ai-waveform">
+                            <span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <span class="ai-sync-metric">SYNC 99.8%</span>
                     </div>
 
                     <div class="window-body">
@@ -233,13 +263,17 @@
                         <!-- Terminal Output Drawer -->
                         <div class="terminal-drawer" id="terminal-drawer">
                             <div class="terminal-header">
-                                <span class="terminal-title"><i class="fa-solid fa-circle-check text-success"></i> Terminal Output</span>
-                                <button type="button" class="close-term-btn" id="close-term-btn" aria-label="Close terminal">&times;</button>
+                                <span class="terminal-title"><i class="fa-solid fa-circle-check text-success"></i>
+                                    Terminal Output</span>
+                                <button type="button" class="close-term-btn" id="close-term-btn"
+                                    aria-label="Close terminal">&times;</button>
                             </div>
                             <div class="terminal-content" id="terminal-output">
                                 <p class="term-line"><span class="term-prompt">$</span> node --inspect developer.ts</p>
-                                <p class="term-line text-cyan">[System] Initializing microservices &amp; UI bundles...</p>
-                                <p class="term-line text-green">✔ Build successful! Output: High-Performance Full Stack Engineer.</p>
+                                <p class="term-line text-cyan">[System] Initializing microservices &amp; UI bundles...
+                                </p>
+                                <p class="term-line text-green">✔ Build successful! Output: High-Performance Full Stack
+                                    Engineer.</p>
                             </div>
                         </div>
                     </div>
@@ -257,16 +291,38 @@
 
             <div class="grid-2 align-center">
                 <div class="about-text-wrapper">
+                    <div class="about-portrait-frame card interactive-card">
+                        <span class="hud-corner top-left" aria-hidden="true"></span>
+                        <span class="hud-corner top-right" aria-hidden="true"></span>
+                        <span class="hud-corner bottom-left" aria-hidden="true"></span>
+                        <span class="hud-corner bottom-right" aria-hidden="true"></span>
+                        <div class="portrait-img-wrap">
+                            <img src="prasanth-photo.jpg" alt="Prasanth S — Full Stack &amp; Mobile Engineer"
+                                class="about-portrait-img">
+                            <div class="portrait-scan-overlay" aria-hidden="true"></div>
+                        </div>
+                        <div class="portrait-hud-bar">
+                            <span class="portrait-id"><span class="portrait-dot"></span> PRASANTH S</span>
+                            <span class="portrait-role-tag">FULL STACK &amp; MOBILE ENG</span>
+                        </div>
+                    </div>
+
                     <p class="lead-text">
-                        I am an energetic <strong class="text-contrast">Application Developer</strong> with a track record in developing high-performance web and mobile software ecosystems.
+                        I am an energetic <strong class="text-contrast">Application Developer</strong> with a track
+                        record in developing high-performance web and mobile software ecosystems.
                     </p>
                     <p>
-                        My core strengths center around crafting reactive frontend experiences using 
-                        <strong class="text-contrast">React JS</strong> and <strong class="text-contrast">React Native</strong>, backed by high-throughput backend services engineered with 
-                        <strong class="text-contrast">Node.js</strong> and structured relational architecture in <strong class="text-contrast">MySQL</strong>.
+                        My core strengths center around crafting reactive frontend experiences using
+                        <strong class="text-contrast">React JS</strong> and <strong class="text-contrast">React
+                            Native</strong>, backed by high-throughput backend services engineered with
+                        <strong class="text-contrast">Node.js</strong> and structured relational architecture in <strong
+                            class="text-contrast">MySQL</strong>.
                     </p>
                     <p>
-                        From designing seamless cross-platform micro-learning apps to building end-to-end invoice automation engines, I bridge clean user experience with bulletproof server architectures. Currently, I am also deepening my skill set in <strong class="text-contrast">Data Science &amp; Analytics</strong> to build data-intelligent digital products.
+                        From designing seamless cross-platform micro-learning apps to building end-to-end invoice
+                        automation engines, I bridge clean user experience with bulletproof server architectures.
+                        Currently, I am also deepening my skill set in <strong class="text-contrast">Data Science &amp;
+                            Analytics</strong> to build data-intelligent digital products.
                     </p>
 
                     <div class="about-quick-tags">
@@ -322,7 +378,8 @@
             </div>
 
             <p class="section-subtitle">
-                A curated suite of modern technologies, libraries, and frameworks I leverage to ship production-ready applications.
+                A curated suite of modern technologies, libraries, and frameworks I leverage to ship production-ready
+                applications.
             </p>
 
             <div class="stack-grid">
@@ -417,7 +474,8 @@
             </div>
 
             <p class="section-subtitle">
-                A selection of high-impact engineering projects spanning micro-learning mobile apps, invoice management engines, and real-time scheduling utilities.
+                A selection of high-impact engineering projects spanning micro-learning mobile apps, invoice management
+                engines, and real-time scheduling utilities.
             </p>
 
             <div class="projects-list">
@@ -428,20 +486,25 @@
                         <div class="project-content">
                             <div class="project-badge-row">
                                 <span class="project-overline">MCA PG Project</span>
-                                <span class="project-status-pill"><span class="pulse-light"></span> Mobile Platform</span>
+                                <span class="project-status-pill"><span class="pulse-light"></span> Mobile
+                                    Platform</span>
                             </div>
                             <h3 class="project-title">STUDYFLOW</h3>
                             <div class="project-type">Micro Learning Mobile Application</div>
 
                             <div class="project-description-box">
                                 <p>
-                                    A high-performance mobile educational ecosystem designed to empower students through bite-sized, summarized modules powered by an asynchronous Node.js backend architecture.
+                                    A high-performance mobile educational ecosystem designed to empower students through
+                                    bite-sized, summarized modules powered by an asynchronous Node.js backend
+                                    architecture.
                                 </p>
                                 <ul class="project-highlights">
                                     <li>Architected high-throughput RESTful endpoints using Node.js &amp; Express</li>
-                                    <li>Integrated structured relational MySQL storage for user milestones and quiz records</li>
+                                    <li>Integrated structured relational MySQL storage for user milestones and quiz
+                                        records</li>
                                     <li>Connected cloud media storage pipelines using Cloudinary CDN</li>
-                                    <li>Constructed modular, reusable UI components in React Native with smooth transitions</li>
+                                    <li>Constructed modular, reusable UI components in React Native with smooth
+                                        transitions</li>
                                 </ul>
                             </div>
 
@@ -455,7 +518,8 @@
                             </div>
 
                             <div class="project-links">
-                                <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-outline btn-sm">
                                     <i class="fa-brands fa-github"></i> Repository
                                 </a>
                                 <a href="#contact" class="btn btn-primary btn-sm">
@@ -506,13 +570,17 @@
 
                             <div class="project-description-box">
                                 <p>
-                                    A complete web-based billing and customer billing ledger application designed for fast, accurate quotation creation, PDF generation, and automated tax calculations.
+                                    A complete web-based billing and customer billing ledger application designed for
+                                    fast, accurate quotation creation, PDF generation, and automated tax calculations.
                                 </p>
                                 <ul class="project-highlights">
-                                    <li>Implemented reliable CRUD transaction workflows via relational MySQL engines</li>
+                                    <li>Implemented reliable CRUD transaction workflows via relational MySQL engines
+                                    </li>
                                     <li>Created rigorous server-side payload validation and authentication checks</li>
-                                    <li>Tested comprehensive REST API endpoints under multiple stress scenarios with Postman</li>
-                                    <li>Designed responsive billing dashboard views with React JS and dynamic computation</li>
+                                    <li>Tested comprehensive REST API endpoints under multiple stress scenarios with
+                                        Postman</li>
+                                    <li>Designed responsive billing dashboard views with React JS and dynamic
+                                        computation</li>
                                 </ul>
                             </div>
 
@@ -525,7 +593,8 @@
                             </div>
 
                             <div class="project-links">
-                                <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-outline btn-sm">
                                     <i class="fa-brands fa-github"></i> Repository
                                 </a>
                                 <a href="#contact" class="btn btn-primary btn-sm">
@@ -550,8 +619,10 @@
                                     </div>
                                     <div class="mock-table">
                                         <div class="mock-table-row"><span>Item A</span><span>$450.00</span></div>
-                                        <div class="mock-table-row"><span>Cloud Infrastructure</span><span>$820.00</span></div>
-                                        <div class="mock-table-row total"><span>Total Balance</span><span>$1,270.00</span></div>
+                                        <div class="mock-table-row"><span>Cloud
+                                                Infrastructure</span><span>$820.00</span></div>
+                                        <div class="mock-table-row total"><span>Total
+                                                Balance</span><span>$1,270.00</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -572,12 +643,17 @@
 
                             <div class="project-description-box">
                                 <p>
-                                    A native mobile application built for college faculty and student groups to coordinate department lecture schedules, assignment deadlines, and emergency academic alerts.
+                                    A native mobile application built for college faculty and student groups to
+                                    coordinate department lecture schedules, assignment deadlines, and emergency
+                                    academic alerts.
                                 </p>
                                 <ul class="project-highlights">
-                                    <li>Programmed reliable Android background alarms and notification service dispatchers in Java</li>
-                                    <li>Integrated Firebase Realtime Database for instantaneous announcement synchronization</li>
-                                    <li>Engineered intuitive UI with Android Studio XML views and custom calendar adapters</li>
+                                    <li>Programmed reliable Android background alarms and notification service
+                                        dispatchers in Java</li>
+                                    <li>Integrated Firebase Realtime Database for instantaneous announcement
+                                        synchronization</li>
+                                    <li>Engineered intuitive UI with Android Studio XML views and custom calendar
+                                        adapters</li>
                                 </ul>
                             </div>
 
@@ -589,7 +665,8 @@
                             </div>
 
                             <div class="project-links">
-                                <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-outline btn-sm">
                                     <i class="fa-brands fa-github"></i> Repository
                                 </a>
                                 <a href="#contact" class="btn btn-primary btn-sm">
@@ -647,12 +724,16 @@
                                     Full Stack Dev Intern
                                     <span class="history-company">@ QUEENBUG TECHNOLOGIES</span>
                                 </h4>
-                                <span class="history-date"><i class="fa-regular fa-calendar"></i> April 2025 - May 2025</span>
+                                <span class="history-date"><i class="fa-regular fa-calendar"></i> April 2025 - May
+                                    2025</span>
                             </div>
                             <ul class="history-details">
-                                <li>Engineered seamless client-server integrations connecting robust frontend screens with secure backend services.</li>
-                                <li>Designed and validated REST APIs with standard HTTP protocols and clean JSON schemas.</li>
-                                <li>Executed optimized MySQL queries and managed data integrity across multiple client workflows.</li>
+                                <li>Engineered seamless client-server integrations connecting robust frontend screens
+                                    with secure backend services.</li>
+                                <li>Designed and validated REST APIs with standard HTTP protocols and clean JSON
+                                    schemas.</li>
+                                <li>Executed optimized MySQL queries and managed data integrity across multiple client
+                                    workflows.</li>
                                 <li>Boosted system data security standards and reduced endpoint latency.</li>
                             </ul>
                         </div>
@@ -665,12 +746,16 @@
                                     Mobile App Intern
                                     <span class="history-company">@ Tecxy INC</span>
                                 </h4>
-                                <span class="history-date"><i class="fa-regular fa-calendar"></i> Dec 2025 - Apr 2026</span>
+                                <span class="history-date"><i class="fa-regular fa-calendar"></i> Dec 2025 - Apr
+                                    2026</span>
                             </div>
                             <ul class="history-details">
-                                <li>Drove core frontend development for the flagship <strong>'STUDYFLOW'</strong> cross-platform mobile infrastructure.</li>
-                                <li>Engineered adaptive UI components ensuring optimal rendering across diverse smartphone aspect ratios.</li>
-                                <li>Connected backend API endpoints and established state synchronization for offline capabilities.</li>
+                                <li>Drove core frontend development for the flagship <strong>'STUDYFLOW'</strong>
+                                    cross-platform mobile infrastructure.</li>
+                                <li>Engineered adaptive UI components ensuring optimal rendering across diverse
+                                    smartphone aspect ratios.</li>
+                                <li>Connected backend API endpoints and established state synchronization for offline
+                                    capabilities.</li>
                             </ul>
                         </div>
                     </div>
@@ -691,9 +776,11 @@
                                 <span class="history-date"><i class="fa-regular fa-calendar"></i> 2024 - 2026</span>
                             </div>
                             <p class="history-institution">
-                                <i class="fa-solid fa-building-columns"></i> Sacred Heart College (Autonomous), Tirupattur
+                                <i class="fa-solid fa-building-columns"></i> Sacred Heart College (Autonomous),
+                                Tirupattur
                             </p>
-                            <p class="history-context">Advanced software engineering, distributed systems &amp; database design.</p>
+                            <p class="history-context">Advanced software engineering, distributed systems &amp; database
+                                design.</p>
                         </div>
 
                         <!-- Degree 2 -->
@@ -706,7 +793,8 @@
                             <p class="history-institution">
                                 <i class="fa-solid fa-chart-line"></i> Specialized Post-Graduate Certification
                             </p>
-                            <p class="history-context">Statistical modeling, data pipelines, predictive analytics &amp; exploratory data analysis.</p>
+                            <p class="history-context">Statistical modeling, data pipelines, predictive analytics &amp;
+                                exploratory data analysis.</p>
                         </div>
 
                         <!-- Degree 3 -->
@@ -719,19 +807,22 @@
                             <p class="history-institution">
                                 <i class="fa-solid fa-graduation-cap"></i> Undergraduate Foundation
                             </p>
-                            <p class="history-context">Object-oriented programming, data structures, algorithms, and web programming fundamentals.</p>
+                            <p class="history-context">Object-oriented programming, data structures, algorithms, and web
+                                programming fundamentals.</p>
                         </div>
                     </div>
 
                     <!-- Certifications Block -->
                     <div class="certifications-block fade-up" style="transition-delay: 300ms;">
-                        <h4 class="certs-header"><i class="fa-solid fa-certificate highlight-icon"></i> Verified Certifications</h4>
+                        <h4 class="certs-header"><i class="fa-solid fa-certificate highlight-icon"></i> Verified
+                            Certifications</h4>
                         <div class="cert-grid">
                             <div class="cert-item card interactive-card">
                                 <div class="cert-badge-icon"><i class="fa-solid fa-brain"></i></div>
                                 <div>
                                     <h5>Mastering AI Tools</h5>
-                                    <p>AI-assisted coding, automation pipelines &amp; developer productivity enhancements.</p>
+                                    <p>AI-assisted coding, automation pipelines &amp; developer productivity
+                                        enhancements.</p>
                                 </div>
                             </div>
                             <div class="cert-item card interactive-card">
@@ -739,6 +830,14 @@
                                 <div>
                                     <h5>Mastering Tech Tools</h5>
                                     <p>DevOps toolchains, version control, modern build systems &amp; debugging.</p>
+                                </div>
+                            </div>
+                            <div class="cert-item card interactive-card">
+                                <div class="cert-badge-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                                <div>
+                                    <h5>CRM and Data Analysis</h5>
+                                    <p>Customer relationship management workflows, KPI reporting, data modeling &amp;
+                                        actionable analytics.</p>
                                 </div>
                             </div>
                         </div>
@@ -759,30 +858,36 @@
                 <div class="contact-inner-glow"></div>
                 <h3 class="contact-heading">Let's Build Something Exceptional</h3>
                 <p class="contact-subtitle">
-                    I am actively considering full-time software engineering roles, mobile development opportunities, and collaborative technology initiatives. My inbox and phone are open!
+                    I am actively considering full-time software engineering roles, mobile development opportunities,
+                    and collaborative technology initiatives. My inbox and phone are open!
                 </p>
 
                 <!-- Interactive Contact Method Cards -->
                 <div class="contact-cards">
-                    <a href="mailto:prasanth82104@gmail.com" id="contact-email-card" class="contact-card interactive-card email-card" title="Send email to prasanth82104@gmail.com" data-copy="prasanth82104@gmail.com">
+                    <a href="mailto:prasanth21sakthi@gmail.com" id="contact-email-card"
+                        class="contact-card interactive-card email-card"
+                        title="Send email to prasanth21sakthi@gmail.com" data-copy="prasanth21sakthi@gmail.com">
                         <div class="contact-card-icon">
                             <i class="fa-solid fa-envelope"></i>
                         </div>
                         <span class="contact-card-label">Email Address</span>
-                        <span class="contact-card-val">prasanth82104@gmail.com</span>
+                        <span class="contact-card-val">prasanth21sakthi@gmail.com</span>
                         <span class="copy-hint"><i class="fa-solid fa-paper-plane"></i> Send Direct Email</span>
                     </a>
 
-                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="contact-card interactive-card linkedin-card" title="Connect on LinkedIn">
+                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                        class="contact-card interactive-card linkedin-card" title="Connect on LinkedIn">
                         <div class="contact-card-icon">
                             <i class="fa-brands fa-linkedin-in"></i>
                         </div>
                         <span class="contact-card-label">LinkedIn Profile</span>
                         <span class="contact-card-val">in/prasanthsakthi21</span>
-                        <span class="copy-hint"><i class="fa-solid fa-arrow-up-right-from-square"></i> Connect on LinkedIn</span>
+                        <span class="copy-hint"><i class="fa-solid fa-arrow-up-right-from-square"></i> Connect on
+                            LinkedIn</span>
                     </a>
 
-                    <a href="tel:+916374097116" class="contact-card interactive-card phone-card" title="Call or WhatsApp +91 63740 97116">
+                    <a href="tel:+916374097116" class="contact-card interactive-card phone-card"
+                        title="Call or WhatsApp +91 63740 97116">
                         <div class="contact-card-icon">
                             <i class="fa-solid fa-phone"></i>
                         </div>
@@ -795,12 +900,14 @@
                 <!-- Location Badge -->
                 <div class="contact-location-pill">
                     <i class="fa-solid fa-location-dot text-pink"></i>
-                    <span>Based in <strong>Dharmapuri, Tamil Nadu, India</strong> &bull; Open to On-site &amp; Remote Roles Worldwide</span>
+                    <span>Based in <strong>Dharmapuri, Tamil Nadu, India</strong> &bull; Open to On-site &amp; Remote
+                        Roles Worldwide</span>
                 </div>
 
                 <!-- Quick Message Form -->
                 <div class="quick-contact-wrapper">
-                    <form id="portfolio-contact-form" class="quick-form" action="mailto:prasanth82104@gmail.com" method="GET" enctype="text/plain">
+                    <form id="portfolio-contact-form" class="quick-form" action="mailto:prasanth21sakthi@gmail.com"
+                        method="GET" enctype="text/plain">
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="contact-name">Your Name</label>
@@ -808,16 +915,20 @@
                             </div>
                             <div class="form-group">
                                 <label for="contact-email">Your Email</label>
-                                <input type="email" id="contact-email" name="email" placeholder="john@example.com" required>
+                                <input type="email" id="contact-email" name="email" placeholder="john@example.com"
+                                    required>
                             </div>
                         </div>
                         <div class="form-group">
                             <label for="contact-subject">Subject</label>
-                            <input type="text" id="contact-subject" name="subject" placeholder="Opportunity / Project Collaboration" required>
+                            <input type="text" id="contact-subject" name="subject"
+                                placeholder="Opportunity / Project Collaboration" required>
                         </div>
                         <div class="form-group">
                             <label for="contact-message">Message</label>
-                            <textarea id="contact-message" name="body" rows="4" placeholder="Hi Prasanth, I came across your portfolio and would like to discuss..." required></textarea>
+                            <textarea id="contact-message" name="body" rows="4"
+                                placeholder="Hi Prasanth, I came across your portfolio and would like to discuss..."
+                                required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary magnetic-btn form-submit-btn">
                             <span>Send Message Directly</span>
@@ -828,15 +939,18 @@
 
                 <!-- Socials in Contact -->
                 <div class="socials hero-socials contact-social-row">
-                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="social-icon linkedin-icon" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                        class="social-icon linkedin-icon" aria-label="LinkedIn">
                         <i class="fa-brands fa-linkedin-in"></i>
                         <span class="tooltip">LinkedIn Profile</span>
                     </a>
-                    <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer" class="social-icon github-icon" aria-label="GitHub">
+                    <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                        class="social-icon github-icon" aria-label="GitHub">
                         <i class="fa-brands fa-github"></i>
                         <span class="tooltip">GitHub Repository</span>
                     </a>
-                    <a href="mailto:prasanth82104@gmail.com" class="social-icon email-icon" aria-label="Direct Email" data-copy="prasanth82104@gmail.com">
+                    <a href="mailto:prasanth21sakthi@gmail.com" class="social-icon email-icon" aria-label="Direct Email"
+                        data-copy="prasanth21sakthi@gmail.com">
                         <i class="fa-solid fa-envelope"></i>
                         <span class="tooltip">Send Mail / Copy</span>
                     </a>
@@ -848,13 +962,62 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <span class="brand-code">&lt;</span><span class="brand-name">Prasanth S</span><span class="brand-code"> /&gt;</span>
+        <div class="footer-glow-line" aria-hidden="true"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand & Availability -->
+                <div class="footer-col footer-identity">
+                    <a href="#hero" class="footer-brand" aria-label="Prasanth S">
+                        <span class="brand-code">&lt;</span><span class="brand-name">Prasanth S</span><span
+                            class="brand-code"> /&gt;</span>
+                    </a>
+                    <p class="footer-tagline">
+                        Architecting resilient REST APIs, scalable web platforms, and high-performance mobile apps with
+                        precision engineering.
+                    </p>
+                    <div class="footer-status-pill">
+                        <span class="footer-status-dot"></span>
+                        <span>SYS.ONLINE &bull; Open to Full-Time Roles</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: Direct Terminal Connect -->
+                <div class="footer-col footer-connect-col">
+                    <h4 class="footer-heading">Direct Connect</h4>
+                    <button type="button" class="footer-email-chip copy-trigger" data-copy="prasanth21sakthi@gmail.com"
+                        title="Copy email address">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>prasanth21sakthi@gmail.com</span>
+                        <i class="fa-regular fa-copy chip-copy-icon"></i>
+                    </button>
+                    <p class="footer-location">
+                        <i class="fa-solid fa-location-dot"></i> Dharmapuri, Tamil Nadu, India
+                    </p>
+                    <div class="socials footer-socials">
+                        <a href="https://www.linkedin.com/in/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                            class="social-icon linkedin-icon" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                            <span class="tooltip">LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/prasanthsakthi21" target="_blank" rel="noopener noreferrer"
+                            class="social-icon github-icon" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                            <span class="tooltip">GitHub</span>
+                        </a>
+                        <a href="tel:+916374097116" class="social-icon phone-icon" aria-label="Direct Call">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="tooltip">Call</span>
+                        </a>
+                    </div>
+                </div>
             </div>
-            <p class="footer-text">
-                Developed by Prasanth &copy; 2026.
-            </p>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="footer-bottom">
+                <p class="footer-text">
+                    &copy; 2026 <strong>Prasanth S</strong>. Engineered for performance &amp; scale.
+                </p>
+            </div>
         </div>
     </footer>
 
@@ -867,8 +1030,11 @@
     <!-- Floating Back to Top Button with Circular Progress -->
     <button type="button" id="back-to-top" class="back-to-top" aria-label="Scroll back to top">
         <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
-            <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.1)" stroke-width="3" fill="transparent" r="20" cx="24" cy="24" />
-            <circle class="progress-ring-circle" id="progress-circle" stroke="var(--accent-primary)" stroke-width="3" stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round" fill="transparent" r="20" cx="24" cy="24" />
+            <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.1)" stroke-width="3" fill="transparent" r="20"
+                cx="24" cy="24" />
+            <circle class="progress-ring-circle" id="progress-circle" stroke="var(--accent-primary)" stroke-width="3"
+                stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round" fill="transparent" r="20"
+                cx="24" cy="24" />
         </svg>
         <i class="fa-solid fa-arrow-up back-to-top-icon"></i>
     </button>

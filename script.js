@@ -9,18 +9,23 @@ document.addEventListener('DOMContentLoaded', () => {
        1. THEME SWITCHER ENGINE
        ========================================================================== */
     const THEMES = {
-        aurora: { name: 'Midnight Aurora', rgb: '0, 245, 212' },
-        cyber: { name: 'Cyber Neon', rgb: '0, 255, 255' },
-        emerald: { name: 'Obsidian Emerald', rgb: '16, 185, 129' },
-        crimson: { name: 'Tokyo Crimson', rgb: '255, 51, 102' }
+        'navy-cream': { name: 'Navy & Cream Neural', rgb: '250, 243, 224', secondaryRgb: '96, 165, 250', tertiaryRgb: '230, 198, 138' },
+        'ai-neural': { name: 'Quantum AI Core', rgb: '56, 242, 255', secondaryRgb: '168, 85, 247', tertiaryRgb: '251, 191, 36' },
+        'aurora-coral': { name: 'Abyssal Coral & Mint', rgb: '255, 100, 84', secondaryRgb: '46, 230, 197', tertiaryRgb: '250, 243, 227' },
+        'coral-navy': { name: 'Navy Coral Cream', rgb: '255, 107, 91', secondaryRgb: '245, 235, 214', tertiaryRgb: '255, 158, 128' },
+        venom: { name: 'Venom Matrix', rgb: '0, 255, 102', secondaryRgb: '255, 30, 66', tertiaryRgb: '16, 185, 129' },
+        aurora: { name: 'Midnight Aurora', rgb: '0, 245, 212', secondaryRgb: '123, 44, 191', tertiaryRgb: '67, 97, 238' },
+        cyber: { name: 'Cyber Neon', rgb: '0, 255, 255', secondaryRgb: '255, 0, 127', tertiaryRgb: '255, 230, 0' },
+        emerald: { name: 'Obsidian Emerald', rgb: '16, 185, 129', secondaryRgb: '6, 182, 212', tertiaryRgb: '163, 230, 53' },
+        crimson: { name: 'Tokyo Crimson', rgb: '255, 51, 102', secondaryRgb: '251, 146, 60', tertiaryRgb: '192, 132, 252' }
     };
 
     const themeBtns = document.querySelectorAll('.theme-btn');
     const footerThemeLabel = document.getElementById('footer-active-theme-label');
-    const savedTheme = localStorage.getItem('prasanth-theme') || 'crimson';
+    const savedTheme = themeBtns.length > 0 ? (localStorage.getItem('prasanth-theme') || 'navy-cream') : 'navy-cream';
 
     function applyTheme(themeKey) {
-        if (!THEMES[themeKey]) themeKey = 'crimson';
+        if (!THEMES[themeKey]) themeKey = 'navy-cream';
 
         document.documentElement.setAttribute('data-theme', themeKey);
         localStorage.setItem('prasanth-theme', themeKey);
@@ -37,9 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
             footerThemeLabel.textContent = THEMES[themeKey].name;
         }
 
-        // Notify canvas to update particle color
+        // Notify canvas to update particle colors
         if (window.updateCanvasTheme) {
-            window.updateCanvasTheme(THEMES[themeKey].rgb);
+            window.updateCanvasTheme(THEMES[themeKey].rgb, THEMES[themeKey].secondaryRgb, THEMES[themeKey].tertiaryRgb);
         }
     }
 
@@ -65,6 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let particles = [];
         let mouse = { x: null, y: null, radius: 150 };
         let activeRGB = THEMES[savedTheme].rgb;
+        let secondaryRGB = THEMES[savedTheme].secondaryRgb || activeRGB;
+        let tertiaryRGB = THEMES[savedTheme].tertiaryRgb || secondaryRGB;
 
         function resizeCanvas() {
             width = canvas.width = window.innerWidth;
@@ -76,17 +83,32 @@ document.addEventListener('DOMContentLoaded', () => {
             constructor() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.7;
-                this.vy = (Math.random() - 0.5) * 0.7;
-                this.radius = Math.random() * 2 + 1;
-                this.baseAlpha = Math.random() * 0.4 + 0.2;
+                this.vx = (Math.random() - 0.5) * 0.78;
+                this.vy = (Math.random() - 0.5) * 0.78;
+                this.baseRadius = Math.random() * 2.1 + 1.2;
+                this.radius = this.baseRadius;
+                this.pulseOffset = Math.random() * Math.PI * 2;
+                this.baseAlpha = Math.random() * 0.5 + 0.3;
+                this.isHub = Math.random() > 0.78;
+                const role = Math.random();
+                this.colorIndex = role < 0.48 ? 0 : (role < 0.84 ? 1 : 2);
             }
 
             draw() {
+                const rgb = this.colorIndex === 0 ? activeRGB : (this.colorIndex === 1 ? secondaryRGB : tertiaryRGB);
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${activeRGB}, ${this.baseAlpha})`;
+                ctx.fillStyle = `rgba(${rgb}, ${this.baseAlpha})`;
                 ctx.fill();
+
+                // Robotics / AI neural hub halo ring
+                if (this.isHub) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius + 3.5, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(${rgb}, ${this.baseAlpha * 0.45})`;
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+                }
             }
 
             update() {
@@ -94,13 +116,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (this.x < 0 || this.x > width) this.vx *= -1;
                 if (this.y < 0 || this.y > height) this.vy *= -1;
 
-                // Mouse attraction/repulsion
+                // Subtle energetic size pulse
+                this.radius = this.baseRadius + Math.sin(Date.now() * 0.003 + this.pulseOffset) * 0.5;
+
+                // Gentle mouse attraction/repulsion
                 if (mouse.x !== null && mouse.y !== null) {
                     const dx = mouse.x - this.x;
                     const dy = mouse.y - this.y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
 
-                    if (dist < mouse.radius) {
+                    if (dist < mouse.radius && dist > 0) {
                         const force = (mouse.radius - dist) / mouse.radius;
                         this.x -= (dx / dist) * force * 1.5;
                         this.y -= (dy / dist) * force * 1.5;
@@ -123,21 +148,34 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function connectParticles() {
-            const maxDistance = 120;
+            const maxDistance = 132;
+            const now = Date.now() * 0.0011;
             for (let a = 0; a < particles.length; a++) {
                 for (let b = a + 1; b < particles.length; b++) {
-                    const dx = particles[a].x - particles[b].x;
-                    const dy = particles[a].y - particles[b].y;
+                    const dx = particles[b].x - particles[a].x;
+                    const dy = particles[b].y - particles[a].y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
 
                     if (dist < maxDistance) {
-                        const alpha = (1 - dist / maxDistance) * 0.22;
+                        const alpha = (1 - dist / maxDistance) * 0.25;
+                        const lineRgb = particles[a].colorIndex === 1 && particles[b].colorIndex === 1 ? secondaryRGB : activeRGB;
                         ctx.beginPath();
-                        ctx.strokeStyle = `rgba(${activeRGB}, ${alpha})`;
+                        ctx.strokeStyle = `rgba(${lineRgb}, ${alpha})`;
                         ctx.lineWidth = 1;
                         ctx.moveTo(particles[a].x, particles[a].y);
                         ctx.lineTo(particles[b].x, particles[b].y);
                         ctx.stroke();
+
+                        // AI synaptic signal packet traveling along select active links
+                        if ((a + b) % 5 === 0) {
+                            const t = (now * 0.9 + (a * 0.37 + b * 0.19)) % 1;
+                            const px = particles[a].x + dx * t;
+                            const py = particles[a].y + dy * t;
+                            ctx.beginPath();
+                            ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+                            ctx.fillStyle = `rgba(${tertiaryRGB}, ${Math.min(1, alpha * 3.5)})`;
+                            ctx.fill();
+                        }
                     }
                 }
             }
@@ -164,8 +202,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Theme update bridge
-        window.updateCanvasTheme = (rgb) => {
+        window.updateCanvasTheme = (rgb, secRgb, tertRgb) => {
             activeRGB = rgb;
+            secondaryRGB = secRgb || rgb;
+            tertiaryRGB = tertRgb || secondaryRGB;
         };
 
         // Pause canvas when tab is hidden to conserve battery
@@ -183,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================================================
-       3. 3D TILT EFFECT & MOUSE SPOTLIGHT ON CARDS
+       3. MOUSE SPOTLIGHT ON CARDS (ZERO CURSOR SHIFT / NO TILT)
        ========================================================================== */
     const interactiveCards = document.querySelectorAll('.interactive-card');
 
@@ -193,23 +233,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
 
-            // Set spotlight coordinates for CSS radial-gradient
+            // Set spotlight coordinates for CSS radial-gradient without tilting/moving the card
             card.style.setProperty('--mouse-x', `${x}px`);
             card.style.setProperty('--mouse-y', `${y}px`);
-
-            // Don't tilt if user prefers reduced motion or on small screens
-            if (window.innerWidth < 768) return;
-
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -6; // max 6 deg
-            const rotateY = ((x - centerX) / centerX) * 6;
-
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
         });
 
         card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            card.style.removeProperty('--mouse-x');
+            card.style.removeProperty('--mouse-y');
         });
     });
 
@@ -311,10 +342,10 @@ document.addEventListener('DOMContentLoaded', () => {
             terminalDrawer.classList.add('active');
             if (terminalOutput) {
                 terminalOutput.innerHTML = `
-                    <p class="term-line"><span class="term-prompt">$</span> ts-node developer.ts --production</p>
-                    <p class="term-line text-cyan">[System] Connecting to MySQL &amp; microservices...</p>
-                    <p class="term-line text-yellow">[Log] Optimizing React Native assets with Cloudinary CDN...</p>
-                    <p class="term-line text-green">✔ Status: 100% Operational! Ready for interview &amp; hire.</p>
+                    <p class="term-line"><span class="term-prompt">$</span> neural-cli execute developer.ts --core=v4.2</p>
+                    <p class="term-line text-cream">[AI-Core] Synaptic REST &amp; React Native engines calibrated (99.8%)</p>
+                    <p class="term-line text-yellow">[Telemetry] MySQL + Cloudinary pipelines active (8ms latency)</p>
+                    <p class="term-line text-cyan">✔ Autonomous Build Verified! Ready for Production Deployment.</p>
                 `;
             }
         });
@@ -506,6 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================================================
        10. EMAIL LINKS & QUICK CONTACT FORM DISPATCH
        ========================================================================== */
+    const CONTACT_EMAIL = 'prasanth21sakthi@gmail.com';
     const heroEmailLink = document.querySelector('.hero .social-icon.email-icon');
     const contactEmailCard = document.getElementById('contact-email-card');
     const contactSection = document.getElementById('contact');
@@ -525,8 +557,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     contactEmailCard.classList.remove('pulse-highlight');
                 }, 2200);
             }
-            safeCopyToClipboard('prasanth82104@gmail.com').then(() => {
-                showToast('Referred to Contact & copied prasanth82104@gmail.com!');
+            safeCopyToClipboard(CONTACT_EMAIL).then(() => {
+                showToast(`Referred to Contact & copied ${CONTACT_EMAIL}!`);
             }).catch(() => {
                 showToast('Referred to Contact section!');
             });
@@ -536,8 +568,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Direct Email Card in Contact Section -> copy email + attempt mailto
     if (contactEmailCard) {
         contactEmailCard.addEventListener('click', () => {
-            safeCopyToClipboard('prasanth82104@gmail.com').then(() => {
-                showToast('Copied prasanth82104@gmail.com to clipboard!');
+            safeCopyToClipboard(CONTACT_EMAIL).then(() => {
+                showToast(`Copied ${CONTACT_EMAIL} to clipboard!`);
             });
         });
     }
@@ -556,8 +588,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     contactEmailCard.classList.remove('pulse-highlight');
                 }, 2200);
             }
-            safeCopyToClipboard('prasanth82104@gmail.com').then(() => {
-                showToast('Copied prasanth82104@gmail.com to clipboard!');
+            safeCopyToClipboard(CONTACT_EMAIL).then(() => {
+                showToast(`Copied ${CONTACT_EMAIL} to clipboard!`);
             });
         });
     }
@@ -567,8 +599,8 @@ document.addEventListener('DOMContentLoaded', () => {
     mailLinks.forEach(link => {
         if (link !== contactEmailCard && link !== heroEmailLink && link !== contactSocialEmail) {
             link.addEventListener('click', () => {
-                safeCopyToClipboard('prasanth82104@gmail.com');
-                showToast("Copied prasanth82104@gmail.com & opening mail client...");
+                safeCopyToClipboard(CONTACT_EMAIL);
+                showToast(`Copied ${CONTACT_EMAIL} & opening mail client...`);
             });
         }
     });
@@ -583,7 +615,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const body = document.getElementById('contact-message')?.value || '';
 
             const fullBody = `Hi Prasanth,\n\n${body}\n\nFrom: ${name}\nEmail: ${email}`;
-            const mailtoUrl = `mailto:prasanth82104@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+            const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
 
             // Create temporary anchor to bypass window.location navigation blockers
             const tempLink = document.createElement('a');
