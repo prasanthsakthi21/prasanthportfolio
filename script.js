@@ -9,6 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
        1. THEME SWITCHER ENGINE
        ========================================================================== */
     const THEMES = {
+        'lime-white': { name: 'Executive White & Lime', rgb: '101, 163, 13', secondaryRgb: '132, 204, 22', tertiaryRgb: '15, 23, 42' },
+        'smoked-jade': { name: 'Smoked Jade & Terracotta', rgb: '46, 196, 182', secondaryRgb: '244, 162, 97', tertiaryRgb: '246, 244, 238' },
+        'velvet-gold': { name: 'Velvet Gold & Aqua', rgb: '247, 201, 110', secondaryRgb: '20, 241, 217', tertiaryRgb: '167, 139, 250' },
         'navy-cream': { name: 'Navy & Cream Neural', rgb: '250, 243, 224', secondaryRgb: '96, 165, 250', tertiaryRgb: '230, 198, 138' },
         'ai-neural': { name: 'Quantum AI Core', rgb: '56, 242, 255', secondaryRgb: '168, 85, 247', tertiaryRgb: '251, 191, 36' },
         'aurora-coral': { name: 'Abyssal Coral & Mint', rgb: '255, 100, 84', secondaryRgb: '46, 230, 197', tertiaryRgb: '250, 243, 227' },
@@ -22,10 +25,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const themeBtns = document.querySelectorAll('.theme-btn');
     const footerThemeLabel = document.getElementById('footer-active-theme-label');
-    const savedTheme = themeBtns.length > 0 ? (localStorage.getItem('prasanth-theme') || 'navy-cream') : 'navy-cream';
+    const savedTheme = themeBtns.length > 0 ? (localStorage.getItem('prasanth-theme') || 'lime-white') : 'lime-white';
 
     function applyTheme(themeKey) {
-        if (!THEMES[themeKey]) themeKey = 'navy-cream';
+        if (!THEMES[themeKey]) themeKey = 'lime-white';
 
         document.documentElement.setAttribute('data-theme', themeKey);
         localStorage.setItem('prasanth-theme', themeKey);
@@ -61,144 +64,222 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================================================
-       2. INTERACTIVE CANVAS CONSTELLATION BACKGROUND
+       2. CHEMISTRY BENZENE RING & MOLECULAR LATTICE BACKGROUND
        ========================================================================== */
     const canvas = document.getElementById('bg-canvas');
     if (canvas) {
         const ctx = canvas.getContext('2d');
         let width, height;
-        let particles = [];
-        let mouse = { x: null, y: null, radius: 150 };
+        let mouse = { x: -9999, y: -9999, targetX: -9999, targetY: -9999 };
         let activeRGB = THEMES[savedTheme].rgb;
         let secondaryRGB = THEMES[savedTheme].secondaryRgb || activeRGB;
         let tertiaryRGB = THEMES[savedTheme].tertiaryRgb || secondaryRGB;
+        let benzeneRings = [];
+
+        function buildBenzeneField() {
+            benzeneRings = [];
+            const ringCount = Math.max(12, Math.min(24, Math.floor((width * height) / 75000)));
+            for (let i = 0; i < ringCount; i++) {
+                const isDouble = i % 4 === 0;
+                benzeneRings.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.24,
+                    vy: (Math.random() - 0.5) * 0.22,
+                    radius: 26 + Math.random() * 26,
+                    angle: Math.random() * Math.PI * 2,
+                    vAngle: (Math.random() - 0.5) * 0.0022,
+                    style: i % 2 === 0 ? 'kekule' : 'aromatic',
+                    fused: isDouble,
+                    colorIndex: i % 3,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
 
         function resizeCanvas() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
-            initParticles();
+            buildBenzeneField();
         }
 
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.78;
-                this.vy = (Math.random() - 0.5) * 0.78;
-                this.baseRadius = Math.random() * 2.1 + 1.2;
-                this.radius = this.baseRadius;
-                this.pulseOffset = Math.random() * Math.PI * 2;
-                this.baseAlpha = Math.random() * 0.5 + 0.3;
-                this.isHub = Math.random() > 0.78;
-                const role = Math.random();
-                this.colorIndex = role < 0.48 ? 0 : (role < 0.84 ? 1 : 2);
+        function getThemeColor(index, alpha) {
+            const rgb = index === 0 ? activeRGB : (index === 1 ? secondaryRGB : tertiaryRGB);
+            return `rgba(${rgb}, ${alpha})`;
+        }
+
+        function drawBenzeneHexagon(cx, cy, radius, angle, style, rgbIndex, alpha, drawNodes) {
+            const vertices = [];
+            for (let k = 0; k < 6; k++) {
+                const theta = angle + (k * Math.PI) / 3;
+                vertices.push({
+                    x: cx + Math.cos(theta) * radius,
+                    y: cy + Math.sin(theta) * radius
+                });
             }
 
-            draw() {
-                const rgb = this.colorIndex === 0 ? activeRGB : (this.colorIndex === 1 ? secondaryRGB : tertiaryRGB);
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${rgb}, ${this.baseAlpha})`;
-                ctx.fill();
+            // Outer hexagon C-C bond framework
+            ctx.beginPath();
+            for (let k = 0; k < 6; k++) {
+                const p = vertices[k];
+                if (k === 0) ctx.moveTo(p.x, p.y);
+                else ctx.lineTo(p.x, p.y);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = getThemeColor(rgbIndex, alpha);
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
 
-                // Robotics / AI neural hub halo ring
-                if (this.isHub) {
+            if (style === 'kekule') {
+                // Alternating inner double bonds (classic Kekule benzene representation)
+                for (let k = 0; k < 6; k += 2) {
+                    const a = vertices[k];
+                    const b = vertices[(k + 1) % 6];
+                    const ax = cx + (a.x - cx) * 0.74;
+                    const ay = cy + (a.y - cy) * 0.74;
+                    const bx = cx + (b.x - cx) * 0.74;
+                    const by = cy + (b.y - cy) * 0.74;
+                    const sx = ax + (bx - ax) * 0.14;
+                    const sy = ay + (by - ay) * 0.14;
+                    const ex = ax + (bx - ax) * 0.86;
+                    const ey = ay + (by - ay) * 0.86;
+
                     ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.radius + 3.5, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(${rgb}, ${this.baseAlpha * 0.45})`;
-                    ctx.lineWidth = 0.9;
+                    ctx.moveTo(sx, sy);
+                    ctx.lineTo(ex, ey);
+                    ctx.strokeStyle = getThemeColor(rgbIndex, alpha * 0.9);
+                    ctx.lineWidth = 1.2;
                     ctx.stroke();
                 }
+            } else {
+                // Delocalized pi-electron ring
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius * 0.56, 0, Math.PI * 2);
+                ctx.strokeStyle = getThemeColor(rgbIndex, alpha * 0.85);
+                ctx.lineWidth = 1.25;
+                ctx.stroke();
             }
 
-            update() {
-                // Bounce off edges
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
-
-                // Subtle energetic size pulse
-                this.radius = this.baseRadius + Math.sin(Date.now() * 0.003 + this.pulseOffset) * 0.5;
-
-                // Gentle mouse attraction/repulsion
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = mouse.x - this.x;
-                    const dy = mouse.y - this.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < mouse.radius && dist > 0) {
-                        const force = (mouse.radius - dist) / mouse.radius;
-                        this.x -= (dx / dist) * force * 1.5;
-                        this.y -= (dy / dist) * force * 1.5;
-                    }
+            if (drawNodes) {
+                for (let k = 0; k < 6; k++) {
+                    const p = vertices[k];
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+                    ctx.fillStyle = getThemeColor(rgbIndex, Math.min(0.65, alpha * 1.4));
+                    ctx.fill();
                 }
-
-                this.x += this.vx;
-                this.y += this.vy;
-                this.draw();
             }
         }
 
-        function initParticles() {
-            particles = [];
-            // Scale number of particles with screen size
-            const count = Math.min(Math.floor((width * height) / 14000), 75);
-            for (let i = 0; i < count; i++) {
-                particles.push(new Particle());
-            }
-        }
+        function drawHexHoneycombLattice(t) {
+            const hexR = 46;
+            const dx = hexR * 1.5;
+            const dy = hexR * Math.sqrt(3);
+            const cols = Math.ceil(width / dx) + 2;
+            const rows = Math.ceil(height / dy) + 2;
 
-        function connectParticles() {
-            const maxDistance = 132;
-            const now = Date.now() * 0.0011;
-            for (let a = 0; a < particles.length; a++) {
-                for (let b = a + 1; b < particles.length; b++) {
-                    const dx = particles[b].x - particles[a].x;
-                    const dy = particles[b].y - particles[a].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
+            for (let c = -1; c < cols; c++) {
+                for (let r = -1; r < rows; r++) {
+                    // Sparse organic pattern so it feels like molecular clusters, not a wall
+                    if ((c * 7 + r * 13) % 5 !== 0) continue;
 
-                    if (dist < maxDistance) {
-                        const alpha = (1 - dist / maxDistance) * 0.25;
-                        const lineRgb = particles[a].colorIndex === 1 && particles[b].colorIndex === 1 ? secondaryRGB : activeRGB;
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(${lineRgb}, ${alpha})`;
-                        ctx.lineWidth = 1;
-                        ctx.moveTo(particles[a].x, particles[a].y);
-                        ctx.lineTo(particles[b].x, particles[b].y);
-                        ctx.stroke();
+                    const cx = c * dx;
+                    const cy = r * dy + (c % 2 !== 0 ? dy * 0.5 : 0);
+                    const distMouse = Math.hypot(cx - mouse.x, cy - mouse.y);
+                    const proximity = distMouse < 220 ? (1 - distMouse / 220) : 0;
+                    const pulse = 0.5 + 0.5 * Math.sin(t * 1.1 + c * 0.7 + r * 0.9);
+                    const alpha = 0.045 + pulse * 0.04 + proximity * 0.22;
 
-                        // AI synaptic signal packet traveling along select active links
-                        if ((a + b) % 5 === 0) {
-                            const t = (now * 0.9 + (a * 0.37 + b * 0.19)) % 1;
-                            const px = particles[a].x + dx * t;
-                            const py = particles[a].y + dy * t;
-                            ctx.beginPath();
-                            ctx.arc(px, py, 1.8, 0, Math.PI * 2);
-                            ctx.fillStyle = `rgba(${tertiaryRGB}, ${Math.min(1, alpha * 3.5)})`;
-                            ctx.fill();
-                        }
-                    }
+                    drawBenzeneHexagon(
+                        cx,
+                        cy,
+                        hexR * 0.82,
+                        Math.PI / 6,
+                        (c + r) % 2 === 0 ? 'kekule' : 'aromatic',
+                        proximity > 0.25 ? 1 : 0,
+                        alpha,
+                        proximity > 0.2
+                    );
                 }
             }
         }
 
         let animationFrameId;
-        function animateCanvas() {
+        function animateBenzene() {
             ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
+            const t = Date.now() * 0.001;
+
+            if (mouse.targetX > -5000) {
+                mouse.x += (mouse.targetX - mouse.x) * 0.08;
+                mouse.y += (mouse.targetY - mouse.y) * 0.08;
             }
-            connectParticles();
-            animationFrameId = requestAnimationFrame(animateCanvas);
+
+            // 1. Subtle interactive hexagonal benzene lattice clusters
+            drawHexHoneycombLattice(t);
+
+            // 2. Floating animated benzene & naphthalene molecules
+            for (let i = 0; i < benzeneRings.length; i++) {
+                const ring = benzeneRings[i];
+                ring.x += ring.vx;
+                ring.y += ring.vy;
+                ring.angle += ring.vAngle;
+
+                const pad = ring.radius * 2.5;
+                if (ring.x < -pad) ring.x = width + pad;
+                if (ring.x > width + pad) ring.x = -pad;
+                if (ring.y < -pad) ring.y = height + pad;
+                if (ring.y > height + pad) ring.y = -pad;
+
+                const distMouse = Math.hypot(ring.x - mouse.x, ring.y - mouse.y);
+                const boost = distMouse < 240 ? (1 - distMouse / 240) * 0.25 : 0;
+                const breath = 0.14 + 0.06 * Math.sin(t * 1.4 + ring.phase);
+                const alpha = breath + boost;
+
+                drawBenzeneHexagon(ring.x, ring.y, ring.radius, ring.angle, ring.style, ring.colorIndex, alpha, true);
+
+                // Fused naphthalene partner ring on select molecules
+                if (ring.fused) {
+                    const offsetDist = ring.radius * Math.sqrt(3);
+                    const linkAngle = ring.angle + Math.PI / 6;
+                    const fx = ring.x + Math.cos(linkAngle) * offsetDist;
+                    const fy = ring.y + Math.sin(linkAngle) * offsetDist;
+                    drawBenzeneHexagon(fx, fy, ring.radius, ring.angle, ring.style === 'kekule' ? 'aromatic' : 'kekule', ring.colorIndex, alpha * 0.9, true);
+                }
+
+                // Subtle substituent C-H / functional side-bond ticks
+                for (let b = 0; b < 3; b++) {
+                    const bondTheta = ring.angle + (b * 2 * Math.PI) / 3;
+                    const sx = ring.x + Math.cos(bondTheta) * ring.radius;
+                    const sy = ring.y + Math.sin(bondTheta) * ring.radius;
+                    const ex = ring.x + Math.cos(bondTheta) * (ring.radius + 11);
+                    const ey = ring.y + Math.sin(bondTheta) * (ring.radius + 11);
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy);
+                    ctx.lineTo(ex, ey);
+                    ctx.strokeStyle = getThemeColor(ring.colorIndex, alpha * 0.7);
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, 1.8, 0, Math.PI * 2);
+                    ctx.fillStyle = getThemeColor(ring.colorIndex, alpha);
+                    ctx.fill();
+                }
+            }
+
+            animationFrameId = requestAnimationFrame(animateBenzene);
         }
 
         window.addEventListener('resize', resizeCanvas);
         window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
+            mouse.targetX = e.clientX;
+            mouse.targetY = e.clientY;
         });
         window.addEventListener('mouseleave', () => {
-            mouse.x = null;
-            mouse.y = null;
+            mouse.targetX = -9999;
+            mouse.targetY = -9999;
+            mouse.x = -9999;
+            mouse.y = -9999;
         });
 
         // Theme update bridge
@@ -213,12 +294,32 @@ document.addEventListener('DOMContentLoaded', () => {
             if (document.hidden) {
                 cancelAnimationFrame(animationFrameId);
             } else {
-                animateCanvas();
+                animateBenzene();
             }
         });
 
         resizeCanvas();
-        animateCanvas();
+        animateBenzene();
+    }
+
+
+    /* ==========================================================================
+       2B. BMW 7 SERIES BACKGROUND PARALLAX
+       ========================================================================== */
+    const bgBmwBackdrop = document.getElementById('bg-bmw-backdrop');
+
+    if (bgBmwBackdrop) {
+        window.addEventListener('mousemove', (e) => {
+            const nx = e.clientX / window.innerWidth - 0.5;
+            const ny = e.clientY / window.innerHeight - 0.5;
+            bgBmwBackdrop.style.setProperty('--bg-car-x', `${(-nx * 18).toFixed(2)}px`);
+            bgBmwBackdrop.style.setProperty('--bg-car-y', `${(-ny * 10).toFixed(2)}px`);
+        });
+
+        window.addEventListener('mouseleave', () => {
+            bgBmwBackdrop.style.setProperty('--bg-car-x', '0px');
+            bgBmwBackdrop.style.setProperty('--bg-car-y', '0px');
+        });
     }
 
 
@@ -342,10 +443,10 @@ document.addEventListener('DOMContentLoaded', () => {
             terminalDrawer.classList.add('active');
             if (terminalOutput) {
                 terminalOutput.innerHTML = `
-                    <p class="term-line"><span class="term-prompt">$</span> neural-cli execute developer.ts --core=v4.2</p>
-                    <p class="term-line text-cream">[AI-Core] Synaptic REST &amp; React Native engines calibrated (99.8%)</p>
-                    <p class="term-line text-yellow">[Telemetry] MySQL + Cloudinary pipelines active (8ms latency)</p>
-                    <p class="term-line text-cyan">✔ Autonomous Build Verified! Ready for Production Deployment.</p>
+                    <p class="term-line"><span class="term-prompt">$</span> kinetic-cli deploy developer.ts --lattice=v6</p>
+                    <p class="term-line text-green">[Mesh] Parametric 3D Core &amp; React Native engines synced</p>
+                    <p class="term-line text-orange">[Pipeline] MySQL + Cloudinary assets verified (6ms latency)</p>
+                    <p class="term-line text-cream">✔ Deployment Ready! Architecture running at 60fps.</p>
                 `;
             }
         });
